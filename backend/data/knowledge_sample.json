@@ -1,0 +1,1751 @@
+[
+  {
+    "id": "cc-01",
+    "title": "Lịch tưới nước chuẩn theo từng nhóm cây cảnh",
+    "keywords": [
+      "tưới nước",
+      "tuoi nuoc",
+      "lịch tưới",
+      "lich tuoi",
+      "tưới cây",
+      "tuoi cay",
+      "bao lâu tưới một lần",
+      "bao lau tuoi mot lan",
+      "khô đất",
+      "kho dat",
+      "ẩm đất",
+      "am dat",
+      "sen đá",
+      "sen da",
+      "xương rồng",
+      "xuong rong",
+      "cây nội thất",
+      "cay noi that",
+      "bonsai"
+    ],
+    "summary_voice": "Bạn chỉ nên tưới khi mặt đất se khô sâu khoảng 2 đến 3 cm, tuyệt đối không tưới theo giờ cố định khi đất còn ướt. Cây nội thất thường tưới 1 đến 2 lần mỗi tuần, sen đá 7 đến 10 ngày một lần, còn cây hoa ngoài trời có thể tưới mỗi sáng. Bảng lịch tưới chi tiết theo từng nhóm cây đã hiện trên màn hình.",
+    "content": "Nguyên tắc vàng khi tưới cây cảnh là 'kiểm tra đất trước khi tưới': ấn nhẹ ngón tay sâu 2–3 cm vào chậu, chỉ tưới khi đất đã khô ráo. Thời điểm tốt nhất là sáng sớm (6h–8h) để lá kịp khô trước khi nắng gắt hoặc đêm lạnh, hạn chế nấm bệnh. Khi tưới, tưới đều quanh gốc cho đến khi nước bắt đầu chảy ra lỗ thoát nước dưới đáy chậu, rồi đổ bỏ nước thừa trong đĩa hứng sau 15 phút.",
+    "source_ref": "Cẩm nang Kỹ thuật Cây cảnh Đô thị — Chương 2: Quản lý Nước & Độ ẩm",
+    "table_data": {
+      "headers": [
+        "Nhóm cây cảnh",
+        "Tần suất tưới tham khảo",
+        "Lượng nước / Chậu",
+        "Thời điểm tốt nhất"
+      ],
+      "rows": [
+        [
+          "Cây nội thất lá xanh (Trầu bà, Lưỡi hổ, Kim tiền)",
+          "1–2 lần/tuần (mùa lạnh 10 ngày/lần)",
+          "150–300 ml (đến khi ráo đáy)",
+          "Sáng sớm 6h–8h"
+        ],
+        [
+          "Sen đá, xương rồng, cây mọng nước",
+          "7–14 ngày/lần (giá thể khô hẳn)",
+          "50–120 ml (tránh đọng trên lá)",
+          "Sáng sớm hoặc chiều mát"
+        ],
+        [
+          "Cây hoa ngoài trời (Hoa hồng, Giấy, Dạ yến thảo)",
+          "1 lần/ngày (trời nắng nóng có thể 2 lần)",
+          "300–600 ml",
+          "Sáng 6h–7h30, chiều 17h"
+        ],
+        [
+          "Bonsai & cây kiểng lá nhỏ",
+          "1 lần/ngày (kiểm tra đất mặt)",
+          "Tưới phun đẫm bầu rễ",
+          "Sáng sớm & chiều mát"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-02",
+    "title": "Chẩn đoán và xử lý cây cảnh bị vàng lá, rụng lá, thối rễ",
+    "keywords": [
+      "vàng lá",
+      "vang la",
+      "rụng lá",
+      "rung la",
+      "thối rễ",
+      "thoi re",
+      "úng nước",
+      "ung nuoc",
+      "héo rũ",
+      "heo ru",
+      "cây bị bệnh",
+      "cay bi benh",
+      "cháy đầu lá",
+      "chay dau la",
+      "cứu cây",
+      "cuu cay"
+    ],
+    "summary_voice": "Vàng lá kèm đất sũng nước và mùi hôi thường do úng gây thối rễ, còn lá vàng khô giòn mép lại là thiếu nước hoặc nắng gắt. Bạn hãy nhấc bầu cây kiểm tra rễ, cắt bỏ phần rễ nâu nhũn, ngâm thuốc nấm sinh học rồi thay sang giá thể thoát nước tốt. Mình đã hiển thị bảng chẩn đoán chi tiết từng nguyên nhân để bạn đối chiếu ngay.",
+    "content": "Để cứu cây bị vàng lá hiệu quả, cần phân biệt đúng nguyên nhân thay vì bón thêm phân ngay lập tức (rễ yếu sẽ càng dễ cháy). Nếu nghi thối rễ: nhẹ nhàng rút bầu cây ra khỏi chậu, rũ bỏ đất cũ ẩm ướt, dùng kéo khử cồn cắt hết rễ đen/nhũn, ngâm gốc trong dung dịch Physan hoặc Trichoderma 15 phút, để ráo nơi thoáng mát 2–4 giờ rồi trồng lại bằng giá thể mới sạch và khô ráo hơn. Tạm ngưng phân bón 3–4 tuần đầu.",
+    "source_ref": "Giáo trình Sinh lý & Bệnh học Cây cảnh — Mục 4.1: Phục hồi Bộ rễ",
+    "table_data": {
+      "headers": [
+        "Triệu chứng quan sát",
+        "Nguyên nhân chính",
+        "Biện pháp xử lý ngay",
+        "Thời gian phục hồi"
+      ],
+      "rows": [
+        [
+          "Lá già vàng mềm, đất ướt sũng, gốc mềm",
+          "Úng nước, bí khí, thối rễ",
+          "Cắt rễ thối, thay giá thể thoáng, ngâm nấm sinh học",
+          "3–5 tuần"
+        ],
+        [
+          "Lá vàng giòn, mép cháy nâu, đất khô cứng",
+          "Thiếu nước, nắng gắt trực tiếp",
+          "Tưới thấm dần, chuyển vào bóng râm nhẹ",
+          "1–2 tuần"
+        ],
+        [
+          "Lá non vàng, gân vẫn xanh (chlorosis)",
+          "Thiếu sắt (Fe), magie hoặc pH đất lệch",
+          "Bổ sung vi lượng Chelate sắt, kiểm tra pH 5.5–6.5",
+          "2–3 tuần"
+        ],
+        [
+          "Rụng lá hàng loạt khi mới đổi vị trí",
+          "Sốc nhiệt, sốc ánh sáng hoặc gió điều hòa",
+          "Cố định vị trí ổn định, tránh luồng gió trực tiếp",
+          "2–4 tuần"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-03",
+    "title": "Công thức phối trộn giá thể trồng cây cảnh tơi xốp, thoát nước tốt",
+    "keywords": [
+      "giá thể",
+      "gia the",
+      "trộn đất",
+      "tron dat",
+      "đất trồng",
+      "dat trong",
+      "thoát nước",
+      "thoat nuoc",
+      "perlite",
+      "đá trân châu",
+      "xơ dừa",
+      "xo dua",
+      "vỏ thông",
+      "vo thong",
+      "trấu hun",
+      "trau hun",
+      "pumice"
+    ],
+    "summary_voice": "Giá thể lý tưởng cho cây cảnh trong chậu phải đảm bảo tơi xốp, giữ ẩm vừa đủ nhưng thoát nước nhanh để rễ có oxy hô hấp. Công thức phổ thông dễ làm là phối đất thịt sạch với trấu hun, xơ dừa đã xả chát, phân trùn quế và đá perlite. Bảng tỷ lệ phối trộn riêng cho cây lá, sen đá và hoa lan đang hiển thị trên màn hình.",
+    "content": "Đất vườn nguyên chất dễ bị nén chặt sau vài tháng tưới nước khiến rễ cây thiếu oxy và thối dần. Khi phối trộn giá thể, luôn xả sạch chất chát (tanin) trong mụn xơ dừa bằng cách ngâm nước 2–3 ngày thay nước mỗi ngày. Bổ sung nấm đối kháng Trichoderma vào hỗn hợp giúp phân giải mùn hữu cơ và phòng nấm hại rễ bền vững. Nên rải một lớp đá nhẹ (đất nung/pumice 2–3 cm) dưới đáy chậu để lỗ thoát nước không bị bít.",
+    "source_ref": "Tài liệu Vật tư & Giá thể Làm vườn Đô thị — Chương 1: Phối trộn Chuẩn",
+    "table_data": {
+      "headers": [
+        "Nhóm cây",
+        "Thành phần & Tỷ lệ theo thể tích",
+        "Độ pH phù hợp",
+        "Chu kỳ thay giá thể"
+      ],
+      "rows": [
+        [
+          "Cây cảnh lá & cây nội thất",
+          "40% đất thịt sạch + 25% xơ dừa xử lý + 20% trấu hun + 15% phân trùn quế",
+          "5.8–6.5",
+          "12–18 tháng"
+        ],
+        [
+          "Sen đá & xương rồng",
+          "50% đá pumice/perlite + 20% đất Akadama/sỉ than + 20% đất mùn + 10% phân trùn",
+          "6.0–6.8",
+          "12–24 tháng"
+        ],
+        [
+          "Cây hoa chậu (Hoa hồng, Dạ yến thảo)",
+          "35% đất thịt + 25% xơ dừa + 20% trấu hun + 15% phân hữu cơ hoai + 5% perlite",
+          "6.0–6.5",
+          "6–12 tháng"
+        ],
+        [
+          "Hoa lan trồng chậu",
+          "70% vỏ thông đã xử lý + 20% dớn mềm/than củi + 10% đá perlite hạt lớn",
+          "5.5–6.2",
+          "18–24 tháng"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-04",
+    "title": "Chế độ bón phân NPK, phân hữu cơ và kích hoa theo giai đoạn",
+    "keywords": [
+      "bón phân",
+      "bon phan",
+      "phân bón",
+      "phan bon",
+      "npk",
+      "phân hữu cơ",
+      "phan huu co",
+      "kích hoa",
+      "kich hoa",
+      "ra hoa",
+      "phân trùn quế",
+      "phan trun que",
+      "cháy phân",
+      "chay phan",
+      "tan chậm",
+      "tan cham"
+    ],
+    "summary_voice": "Nguyên tắc bón phân an toàn là 'bón ít nhưng đều', ưu tiên liều bằng một nửa khuyến cáo trên bao bì và tuyệt đối không bón khi cây đang héo hoặc mới thay chậu. Giai đoạn nuôi thân lá ưu tiên đạm cao, khi chuẩn bị ra hoa chuyển sang lân và kali cao. Bảng lịch bón phân theo giai đoạn đã được gửi lên màn hình.",
+    "content": "Bón quá liều phân hóa học khiến nồng độ muối trong đất tăng đột ngột, hút ngược nước từ rễ gây cháy rễ và khô cháy mép lá. Nên tưới nhẹ làm ẩm đất trước khi bón phân để bảo vệ rễ tơ. Với cây cảnh nội thất ít nắng, giảm 50% lượng phân so với cây trồng ngoài trời. Xen kẽ phân hữu cơ hoai mục (trùn quế, phân dơi, dịch chuối loãng) giúp đất tơi xốp và giữ hệ vi sinh khỏe mạnh lâu dài.",
+    "source_ref": "Sổ tay Dinh dưỡng Cây cảnh & Hoa kiểng — Mục 3.2: Lịch Bón NPK An toàn",
+    "table_data": {
+      "headers": [
+        "Giai đoạn sinh trưởng",
+        "Loại phân ưu tiên",
+        "Tần suất bón",
+        "Lưu ý quan trọng"
+      ],
+      "rows": [
+        [
+          "Cây mới trồng / vừa thay chậu",
+          "Vitamin B1 hoặc dịch rong biển loãng",
+          "10–14 ngày/lần (sau 2 tuần)",
+          "Không bón NPK đặc để tránh sốc rễ"
+        ],
+        [
+          "Nuôi thân, phát triển lá & cành",
+          "NPK 30-10-10 hoặc 20-20-20 + phân trùn quế",
+          "2–3 tuần/lần (loãng 0.5–1 g/lít)",
+          "Phun hoặc tưới vào sáng sớm"
+        ],
+        [
+          "Phân hóa mầm hoa / kích nụ",
+          "NPK 10-30-20 hoặc 6-30-30 + siêu lân",
+          "10–14 ngày/lần (2–3 đợt)",
+          "Tăng ánh sáng dịu, giảm nhẹ nước"
+        ],
+        [
+          "Nuôi hoa bền màu & phục hồi sau hoa",
+          "Hữu cơ vi sinh + Kali sunfat nhẹ (15-5-30)",
+          "2 tuần/lần (ngưng khi hoa nở rộ)",
+          "Tỉa hoa tàn kịp thời để dưỡng sức cây"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-05",
+    "title": "Phòng trừ sâu bệnh phổ biến (rệp sáp, nhện đỏ, bọ trĩ, nấm phấn trắng)",
+    "keywords": [
+      "sâu bệnh",
+      "sau benh",
+      "rệp sáp",
+      "rep sap",
+      "nhện đỏ",
+      "nhen do",
+      "bọ trĩ",
+      "bo tri",
+      "nấm phấn trắng",
+      "nam phan trang",
+      "phòng trừ",
+      "phong tru",
+      "dầu neem",
+      "dau neem",
+      "côn trùng",
+      "con trung",
+      "đốm lá"
+    ],
+    "summary_voice": "Với rệp sáp, nhện đỏ hay bọ trĩ trên cây cảnh gia đình, bạn nên ưu tiên xử lý sinh học an toàn bằng cồn 70 độ chấm điểm hoặc phun dầu neem pha nước rửa chén loãng vào chiều mát. Luôn kiểm tra mặt dưới lá nơi sâu bệnh hay trú ẩn và lặp lại 2 đến 3 đợt cách nhau 5 ngày. Bảng nhận diện và cách trị an toàn đã hiện rõ trên màn hình.",
+    "content": "Sâu bệnh thường bùng phát khi cây đặt nơi bí gió, thiếu sáng hoặc quá ẩm. Trước khi phun chế phẩm, hãy cách ly chậu bệnh xa các cây khác và dùng vòi nước áp lực nhẹ xịt rửa mặt dưới lá để loại bỏ bớt trứng và nhện đỏ. Khi dùng dầu neem (2–5 ml + 1 ml xà phòng sinh học/lít nước), bắt buộc phun vào lúc chiều tắt nắng (sau 17h30) để tránh gây bỏng lá và thử trước trên 1–2 lá.",
+    "source_ref": "Hướng dẫn Bảo vệ Thực vật Sinh học Đô thị — Chương 5: Sâu hại Cây kiểng",
+    "table_data": {
+      "headers": [
+        "Đối tượng gây hại",
+        "Dấu hiệu nhận biết",
+        "Cách xử lý an toàn tại nhà",
+        "Chu kỳ lặp lại"
+      ],
+      "rows": [
+        [
+          "Rệp sáp (Mealybugs)",
+          "Đốm bông trắng ở kẽ lá, thân non, có kiến bu",
+          "Chấm cồn 70° bằng tăm bông + phun dầu neem",
+          "Mỗi 5–7 ngày (3 lần)"
+        ],
+        [
+          "Nhện đỏ (Spider mites)",
+          "Chấm vàng li ti trên lá, có mạng tơ mảnh mặt dưới",
+          "Xịt rửa nước mạnh mặt dưới lá + dầu neem/nước tỏi",
+          "Mỗi 3–5 ngày (3 lần)"
+        ],
+        [
+          "Bọ trĩ (Thrips)",
+          "Lá non xoăn lại, nụ hoa biến dạng, rìa nâu",
+          "Tỉa ngọn bị hại nặng + dung dịch sinh học thảo mộc",
+          "Mỗi 4–5 ngày (2–3 lần)"
+        ],
+        [
+          "Nấm phấn trắng / đốm đen",
+          "Lớp bột trắng như phấn hoặc đốm đen viền vàng",
+          "Cắt lá bệnh, đặt nơi thoáng gió, phun Nano bạc/Baking soda loãng",
+          "Mỗi 7 ngày (2–3 lần)"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-06",
+    "title": "Kỹ thuật chăm sóc hoa lan (Hồ Điệp, Dendro, lan rừng) ra hoa bền đẹp",
+    "keywords": [
+      "hoa lan",
+      "hoa lan",
+      "lan hồ điệp",
+      "lan ho diep",
+      "dendro",
+      "lan rừng",
+      "lan rung",
+      "trồng lan",
+      "trong lan",
+      "kích ki",
+      "tưới lan",
+      "chăm lan"
+    ],
+    "summary_voice": "Hoa lan cần rễ thật thoáng khí, ánh sáng tán xạ dịu và độ ẩm môi trường khoảng 60 đến 75 phần trăm thay vì trồng trong đất đặc. Khi tưới chỉ nên tưới đẫm vào sáng sớm, tuyệt đối tránh đọng nước trong ngọn lan qua đêm dễ gây thối nhũn. Bảng chế độ ánh sáng, nước và phân riêng cho Hồ Điệp, Dendro và lan rừng đã hiển thị trên màn hình.",
+    "content": "Bộ rễ của đa số hoa lan là rễ khí sinh, chuyển màu xanh mướt khi đủ nước và màu trắng bạc khi cần tưới. Sai lầm phổ biến nhất của người mới là để lan ở phòng kín thiếu gió hoặc tưới nước vào buổi tối làm đọng ẩm ở nách lá. Để kích thích lan Hồ Điệp phân hóa ngồng hoa, cần tạo chênh lệch nhiệt độ ngày–đêm rõ rệt (ban đêm mát 18–20°C) trong khoảng 3–4 tuần kèm phân giàu lân.",
+    "source_ref": "Cẩm nang Kỹ thuật Trồng Hoa lan Gia đình — Mục 2.4: Hồ Điệp & Dendro",
+    "table_data": {
+      "headers": [
+        "Dòng hoa lan",
+        "Mức sáng phù hợp",
+        "Tần suất tưới",
+        "Phân bón khuyến nghị"
+      ],
+      "rows": [
+        [
+          "Lan Hồ Điệp",
+          "Tán xạ dịu 30–40% (cửa sổ hướng Đông)",
+          "5–7 ngày/lần (rễ chuyển trắng bạc)",
+          "20-20-20 loãng 1/2 liều; kích hoa 6-30-30"
+        ],
+        [
+          "Lan Dendro",
+          "Nắng nhẹ 50–70% (ban công thoáng)",
+          "1–2 ngày/lần (ngày nắng có thể mỗi sáng)",
+          "30-10-10 nuôi thân; 10-30-20 kích nụ"
+        ],
+        [
+          "Lan rừng (Phi điệp, Đai châu)",
+          "Nắng lọc qua lưới 50%, gió lưu thông tốt",
+          "1 lần/ngày mùa tăng trưởng; giảm mùa nghỉ",
+          "Hữu cơ tan chậm + B1, rong biển định kỳ"
+        ],
+        [
+          "Lưu ý chung khi nở hoa",
+          "Tránh nắng gắt trực tiếp làm mau tàn",
+          "Chỉ tưới rễ, không xịt nước lên cánh hoa",
+          "Ngưng phun phân lên hoa để bền 1–3 tháng"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-07",
+    "title": "Cắt tỉa, uốn thế và thay chậu cho cây kiểng, bonsai không bị sốc rễ",
+    "keywords": [
+      "cắt tỉa",
+      "cat tia",
+      "thay chậu",
+      "thay chau",
+      "sang chậu",
+      "sang chau",
+      "bonsai",
+      "uốn thế",
+      "uon the",
+      "cây kiểng",
+      "cay kieng",
+      "sốc rễ",
+      "soc re",
+      "tỉa cành",
+      "tia canh"
+    ],
+    "summary_voice": "Thời điểm tốt nhất để thay chậu hoặc cắt tỉa sâu cho cây kiểng và bonsai là đầu mùa xuân hoặc đầu mùa mưa khi thời tiết mát ẩm. Trước khi thay chậu, hãy giữ đất hơi ráo 1 đến 2 ngày để dễ rút bầu, cắt tỉa tối đa 20 đến 30 phần trăm rễ già rồi đặt cây nơi râm mát 7 đến 10 ngày. Mình đã gửi bảng quy trình 4 bước chi tiết lên màn hình.",
+    "content": "Mỗi lần thay chậu chỉ nên chọn chậu mới lớn hơn chậu cũ khoảng 2–5 cm đường kính; chậu quá lớn sẽ giữ nước lâu dễ gây úng rễ. Luôn sát khuẩn lưỡi kéo bằng cồn 70° trước khi cắt tỉa để tránh lây bệnh giữa các cây, và bôi keo liền sẹo cho các vết cắt lớn hơn 5 mm. Khi uốn dây nhôm bonsai, quấn góc 45° vừa tay tránh siết vỏ cây và tháo dây ngay khi nhánh bắt đầu định hình.",
+    "source_ref": "Nghệ thuật Cây kiểng & Bonsai Cơ bản — Chương 6: Thay chậu & Tạo tán",
+    "table_data": {
+      "headers": [
+        "Bước thực hiện",
+        "Thời điểm / Tiêu chuẩn kỹ thuật",
+        "Mức độ can thiệp an toàn",
+        "Chăm sóc hậu kỳ"
+      ],
+      "rows": [
+        [
+          "1. Chuẩn bị trước khi thay",
+          "Ngưng tưới 1–2 ngày để bầu đất hơi ráo",
+          "Khử trùng kéo bằng cồn 70°",
+          "Chọn chậu có lỗ thoát rộng, mới lớn hơn 2–5 cm"
+        ],
+        [
+          "2. Xử lý bầu & tỉa rễ",
+          "Gỡ nhẹ lớp đất mặt & rễ quấn đáy",
+          "Tỉa tối đa 20–30% rễ già/hư",
+          "Không rửa sạch toàn bộ đất nếu cây nhạy cảm"
+        ],
+        [
+          "3. Trồng lại & cố định",
+          "Lót lưới + đá nhẹ 2–3 cm đáy chậu",
+          "Nén nhẹ giá thể quanh bầu, cố định thân",
+          "Tưới đẫm 1 lần bằng nước pha B1 loãng"
+        ],
+        [
+          "4. Dưỡng phục hồi",
+          "Đặt nơi bóng râm mát, tránh gió lùa",
+          "Không bón phân hóa học 3–4 tuần",
+          "Đưa ra nắng lại từ từ sau 7–10 ngày"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-08",
+    "title": "Phân loại ánh sáng và chọn vị trí đặt cây cảnh trong nhà & ban công",
+    "keywords": [
+      "ánh sáng",
+      "anh sang",
+      "trong nhà",
+      "trong nha",
+      "ban công",
+      "ban cong",
+      "thiếu sáng",
+      "thieu sang",
+      "đặt cây",
+      "dat cay",
+      "cửa sổ",
+      "cua so",
+      "bóng râm",
+      "bong ram",
+      "cây chịu bóng",
+      "cay chiu bong"
+    ],
+    "summary_voice": "Chọn đúng cây theo lượng sáng của vị trí đặt quyết định đến 70 phần trăm độ bền của cây cảnh. Cửa sổ hướng Đông nhận nắng sáng dịu phù hợp hầu hết cây hoa và cây lá màu, còn góc phòng ít sáng chỉ hợp với Lưỡi hổ, Trầu bà hoặc Vạn niên thanh. Bảng gợi ý cây phù hợp theo từng mức sáng đã hiển thị trên màn hình.",
+    "content": "Một cách dễ kiểm tra cường độ sáng tại nhà là đưa bàn tay cách mặt sàn 30 cm lúc 10h sáng: bóng tay rõ nét là sáng mạnh; bóng tay mờ nhòe là sáng tán xạ trung bình; hầu như không thấy bóng là sáng yếu. Với cây nội thất, nên xoay chậu 90° mỗi 1–2 tuần để tán cây phát triển cân đối về mọi phía và lau sạch bụi trên lá bằng khăn ẩm mỗi tháng giúp cây quang hợp tốt hơn.",
+    "source_ref": "Cẩm nang Thiết kế Cây xanh Nội thất — Chương 1: Ánh sáng & Vi khí hậu",
+    "table_data": {
+      "headers": [
+        "Cường độ ánh sáng",
+        "Vị trí thực tế trong nhà",
+        "Giống cây cảnh phù hợp nhất",
+        "Dấu hiệu cây bị lệch sáng"
+      ],
+      "rows": [
+        [
+          "Nắng trực tiếp mạnh (5–6h+/ngày)",
+          "Sân thượng, ban công hướng Tây/Nam",
+          "Hoa giấy, Sứ thái, Dừa cạn, Xương rồng, Tùng",
+          "Thiếu sáng: ít hoa, thân vươn dài yếu"
+        ],
+        [
+          "Sáng tán xạ / nắng sớm (3–4h)",
+          "Cửa sổ hướng Đông, ban công có mái che",
+          "Lan Hồ Điệp, Trầu bà lá xẻ, Cau tiểu trâm, Hoa hồng",
+          "Quá nắng: cháy sém đầu lá, bạc màu lá"
+        ],
+        [
+          "Bóng râm sáng (đọc sách không bật đèn)",
+          "Phòng khách cách cửa sổ 1.5–3 m",
+          "Kim tiền, Phú quý, Vạn lộc, Dương xỉ, Đuôi công",
+          "Thân nghiêng hẳn về phía cửa sổ"
+        ],
+        [
+          "Ánh sáng yếu (có đèn LED bù sáng)",
+          "Hành lang, góc làm việc, phòng tắm",
+          "Lưỡi hổ, Trầu bà xanh, Lan ý, Thiết mộc lan",
+          "Cây ngừng mọc lá mới, đất rất lâu khô"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-09",
+    "title": "Chăm sóc Mai Vàng ra hoa đúng Tết, xử lý mai không ra hoa & lặt lá mai",
+    "keywords": [
+      "mai vàng",
+      "mai vang",
+      "hoa mai",
+      "hoa mai",
+      "lặt lá mai",
+      "lat la mai",
+      "mai không ra hoa",
+      "mai khong ra hoa",
+      "nụ mai",
+      "nu mai",
+      "tết",
+      "tet",
+      "kích nụ mai",
+      "kich nu mai",
+      "chăm mai",
+      "cham mai",
+      "mai bung sớm"
+    ],
+    "summary_voice": "Mai vàng không ra hoa thường do thừa đạm, thiếu nắng hoặc lặt lá chưa đúng nhịp thời tiết. Từ giữa năm bác chuyển sang phân giàu lân và kali để tạo nụ kim, giữ cây đủ nắng 6 giờ mỗi ngày và lặt lá vào khoảng 13 đến 16 tháng Chạp tùy nụ to hay nhỏ. Bảng lịch chăm sóc và điều chỉnh nở hoa đúng Tết đã hiện trên màn hình.",
+    "content": "Để mai vàng nở rộ đúng mùng 1 Tết, cả năm cần chia 3 giai đoạn: phục hồi sau Tết (đạm cao, cắt tỉa cành), làm nụ từ tháng 6–10 âm lịch (lân–kali cao như NPK 6-30-30 hoặc 15-5-20) và kích nở tháng Chạp. Trước khi lặt lá 3 ngày hãy ngưng tưới để lá già dễ rụng, sau khi lặt lá xong tưới đẫm trở lại. Trời nắng nóng lặt muộn (15–16 tháng Chạp), trời lạnh lặt sớm hơn (12–13 tháng Chạp).",
+    "source_ref": "Kỹ thuật Chăm sóc Mai Vàng Miền Nam & Miền Trung — Chương 3: Điều khiển Ra hoa",
+    "table_data": {
+      "headers": [
+        "Giai đoạn",
+        "Thời điểm âm lịch",
+        "Phân bón & Tưới nước",
+        "Mục tiêu kỹ thuật"
+      ],
+      "rows": [
+        [
+          "Phục hồi & xả tàn",
+          "Tháng 1–5 ÂL",
+          "NPK 30-10-10 + hữu cơ, B1 định kỳ",
+          "Nuôi cành khỏe, tán kín, lá xanh dày"
+        ],
+        [
+          "Tạo nụ kim",
+          "Tháng 6–9 ÂL",
+          "NPK 6-30-30 / 10-30-20 mỗi 15 ngày",
+          "Phân hóa mầm hoa, hạn chế vọt đọt"
+        ],
+        [
+          "Nuôi nụ chắc mập",
+          "Tháng 10–11 ÂL",
+          "Kali nhẹ + tưới vừa ẩm, đủ nắng",
+          "Nụ tròn đều, vỏ lụa vàng xanh"
+        ],
+        [
+          "Lặt lá đón Tết",
+          "12–16 tháng Chạp",
+          "Ngưng nước 3 ngày rồi lặt, tưới lại",
+          "Hoa bung đồng loạt mùng 1–3 Tết"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-10",
+    "title": "Chăm sóc Hoa Giấy sai hoa rực rỡ & kỹ thuật xiết nước kích bông",
+    "keywords": [
+      "hoa giấy",
+      "hoa giay",
+      "bông giấy",
+      "bong giay",
+      "xiết nước",
+      "xiet nuoc",
+      "hoa giấy không ra hoa",
+      "hoa giay khong ra hoa",
+      "chỉ ra lá",
+      "chi ra la",
+      "kích hoa giấy",
+      "kich hoa giay",
+      "cắt ngọn hoa giấy",
+      "hoa giay sai hoa"
+    ],
+    "summary_voice": "Hoa giấy chỉ ra lá mà không ra hoa là do tưới nước quá đều và bón thừa đạm hoặc đặt chỗ thiếu nắng. Bác hãy cắt tỉa nhẹ đầu cành, bón phân giàu lân và kali rồi xiết nước cho đến khi lá hơi rũ xuống mới tưới lại một ít nước. Mình đã đưa bảng quy trình xiết nước 4 bước để hoa giấy bung kín tán lên màn hình.",
+    "content": "Hoa giấy là giống cây rất ưa nắng trực tiếp (tối thiểu 6 giờ/ngày). Để kích hoa đồng loạt, cần làm cho cây bị 'căng thẳng nhẹ': ngưng tưới 3–5 ngày tùy kích thước chậu cho tới khi ngọn non hơi héo rũ (nhưng chưa khô rụng), sau đó chỉ tưới 1/3 lượng nước bình thường để giữ sống. Lặp lại chu kỳ 2–3 lần trong 2–3 tuần, khi thấy đầu cành nhú nụ li ti thì tưới tăng dần trở lại và ngưng bón đạm.",
+    "source_ref": "Cẩm nang Hoa Kiểng Sân Vườn — Mục 5.2: Kỹ thuật Ép Hoa Giấy",
+    "table_data": {
+      "headers": [
+        "Bước ép hoa",
+        "Cách làm cụ thể",
+        "Dấu hiệu đạt yêu cầu",
+        "Lưu ý tránh sai sót"
+      ],
+      "rows": [
+        [
+          "1. Tỉa cành & đủ sáng",
+          "Cắt gọn cành vươn dài, đưa ra nắng 6h+",
+          "Tán gọn, thoáng gió",
+          "Không tỉa quá sâu sát thân già"
+        ],
+        [
+          "2. Bón lân & kali",
+          "Bón NPK 10-30-20 hoặc 6-30-30 loãng",
+          "Lá già cứng, ngưng vọt đọt",
+          "Ngưng hẳn phân đạm / urê"
+        ],
+        [
+          "3. Xiết nước",
+          "Ngưng tưới 3–5 ngày, lặp 2–3 chu kỳ",
+          "Lá hơi rũ xuống, cành khựng lại",
+          "Không để cây khô chết hẳn"
+        ],
+        [
+          "4. Xả nước nuôi bông",
+          "Khi nhú nụ nhỏ, tưới tăng từ từ",
+          "Nụ bung kín đầu cành",
+          "Không tưới ngập đột ngột kẻo rụng nụ"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-11",
+    "title": "Chăm sóc Hoa Hồng (hồng cổ, hồng ngoại) sai nụ & trị đen thân, đốm đen",
+    "keywords": [
+      "hoa hồng",
+      "hoa hong",
+      "hồng ngoại",
+      "hong ngoai",
+      "hồng cổ",
+      "hong co",
+      "đen thân",
+      "den than",
+      "đốm đen",
+      "dom den",
+      "cắt tỉa hoa hồng",
+      "trị nấm hoa hồng",
+      "bọ trĩ hoa hồng",
+      "chăm hoa hồng",
+      "cham hoa hong"
+    ],
+    "summary_voice": "Hoa hồng cần nắng sáng từ 5 đến 6 giờ, đất thoáng khí và cắt tỉa đúng mắt ngủ sau mỗi đợt hoa tàn để bật mầm hoa mới khỏe. Bệnh đốm đen và đen thân thường bùng phát do tưới nước ướt lá ban đêm hoặc đất bí úng. Bảng lịch chăm hoa hồng và xử lý nấm phổ biến đang hiển thị rõ trên màn hình.",
+    "content": "Sau khi hoa hồng tàn, hãy cắt xuống khoảng 2–3 nách lá (chọn nách có 5 lá chét hướng ra ngoài) để mầm mới mập và tán thoáng. Luôn tưới gốc vào sáng sớm, tránh xịt nước lên lá sau 16h chiều. Nếu thấy vết đen loang từ đầu cành cắt (bệnh đen thân), cắt lùi xuống dưới vùng xanh khỏe 2 cm bằng kéo sát khuẩn cồn rồi bôi keo liền sẹo hoặc vôi/bột quế.",
+    "source_ref": "Sổ tay Trồng Hoa Hồng Ban Công & Sân Vườn — Chương 2: Cắt tỉa & Phòng nấm",
+    "table_data": {
+      "headers": [
+        "Vấn đề / Hạng mục",
+        "Quy chuẩn chăm sóc",
+        "Xử lý khi gặp bệnh",
+        "Chu kỳ thực hiện"
+      ],
+      "rows": [
+        [
+          "Ánh sáng & vị trí",
+          "Nắng trực tiếp 5–6 giờ/ngày, thoáng gió",
+          "Xoay chậu đều nếu đặt ban công",
+          "Hằng ngày"
+        ],
+        [
+          "Cắt tỉa sau hoa",
+          "Cắt dưới bông tàn 2–3 nách lá 5 chét",
+          "Tỉa bỏ cành tăm, lá vàng sát gốc",
+          "Sau mỗi đợt hoa (~40 ngày)"
+        ],
+        [
+          "Bệnh đốm đen lá",
+          "Tránh tưới ướt lá buổi chiều tối",
+          "Ngắt lá bệnh, phun Nano đồng / Baking soda",
+          "Mỗi 7 ngày (2–3 lần)"
+        ],
+        [
+          "Bệnh đen thân (dieback)",
+          "Khử cồn kéo trước khi cắt tỉa",
+          "Cắt tới phần lõi trắng khỏe, bôi keo",
+          "Xử lý ngay khi phát hiện"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-12",
+    "title": "Chăm sóc Hoa Sứ Thái củ to, hoa dày & cứu sứ bị thối nhũn củ",
+    "keywords": [
+      "sứ thái",
+      "su thai",
+      "hoa sứ",
+      "hoa su",
+      "thối củ sứ",
+      "thoi cu su",
+      "thối nhũn củ",
+      "thoi nhun cu",
+      "củ sứ",
+      "cu su",
+      "cắt tỉa sứ",
+      "nhổ củ sứ",
+      "chăm sứ thái",
+      "sứ ra hoa"
+    ],
+    "summary_voice": "Sứ Thái rất sợ úng nước vì thân củ mọng nước dễ bị nấm gây thối nhũn từ đáy rễ. Nếu sờ củ thấy mềm nhũn, bác nhổ cây lên ngay, gọt sạch hoàn toàn phần mô nâu đen, bôi vôi hoặc bột quế rồi treo râm mát cho khô vết cắt 5 đến 7 ngày trước khi trồng lại. Bảng quy trình cứu củ sứ và chế độ nuôi củ to đã hiện trên màn hình.",
+    "content": "Sứ Thái chỉ cần tưới khi giá thể khô ráo hẳn (thường 2–4 ngày/lần tùy nắng gió) và phải trồng trong chậu nông, giá thể cực kỳ tơi xốp (trấu hun + xơ dừa xử lý + đá perlite/sỉ than). Mẹo làm củ sứ to đẹp là định kỳ 6–12 tháng nhổ cây lên cao hơn mặt đất cũ khoảng 2–3 cm khi thay chậu, cắt bỏ rễ cám rối và phơi khô râm mát 3–5 ngày trước khi trồng lại.",
+    "source_ref": "Kỹ thuật Cây Cảnh Mọng Nước & Sứ Thái — Mục 3.4: Phòng Thối Củ",
+    "table_data": {
+      "headers": [
+        "Bước / Tình huống",
+        "Thao tác kỹ thuật",
+        "Thời gian phơi / chờ",
+        "Lưu ý sống còn"
+      ],
+      "rows": [
+        [
+          "Cứu củ bị thối nhũn",
+          "Nhổ cây, dùng dao bén sát khuẩn gọt sạch mô thối",
+          "Treo nơi thoáng mát 5–10 ngày",
+          "Gọt đến khi mặt cắt trắng hoàn toàn"
+        ],
+        [
+          "Sát khuẩn mặt cắt",
+          "Rắc bột quế / vôi tôi / thuốc nấm",
+          "Để mặt cắt kéo sẹo khô cứng",
+          "Không tưới nước trong thời gian treo"
+        ],
+        [
+          "Giá thể trồng lại",
+          "40% trấu hun + 30% xơ dừa + 20% sỉ than + 10% phân",
+          "Giữ ẩm nhẹ sau trồng 5 ngày",
+          "Chỉ trồng lại khi vết cắt khô ráo"
+        ],
+        [
+          "Chăm sóc định kỳ",
+          "Nắng tối đa, bón lân–kali kích hoa",
+          "Nâng củ 1 lần/năm khi thay chậu",
+          "Không đặt chậu sứ nơi mưa dầm úng"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-13",
+    "title": "Chăm sóc Sen Đá & Xương Rồng chống úng rễ, chống vươn thân thiếu nắng",
+    "keywords": [
+      "sen đá",
+      "sen da",
+      "xương rồng",
+      "xuong rong",
+      "vươn thân",
+      "vuon than",
+      "nhũn lá sen đá",
+      "nhun la sen da",
+      "tưới sen đá",
+      "tuoi sen da",
+      "trồng sen đá",
+      "trong sen da",
+      "mọng nước",
+      "mong nuoc",
+      "đất sen đá"
+    ],
+    "summary_voice": "Sen đá bị nhũn lá trong suốt là do dư nước, còn thân vươn dài thưa lá là dấu hiệu thiếu ánh sáng mạnh. Bác nên dùng giá thể chứa ít nhất 50 đến 70 phần trăm đá khoáng như pumice hoặc perlite, đặt nơi có nắng sáng dịu 4 đến 6 giờ và chỉ tưới khi lá dưới hơi nhăn nhẹ. Bảng nhận biết nhanh dấu hiệu thừa–thiếu đã hiển thị trên màn hình.",
+    "content": "Không nên trồng sen đá bằng đất thịt ẩm vì rất dễ thối cổ rễ vào mùa mưa hoặc trong phòng kín. Khi tưới, dùng bình vòi nhỏ tưới thẳng xuống gốc đất, tuyệt đối tránh đọng nước giữa nõn lá trung tâm (rất dễ gây thối ngọn trong 2 ngày). Mẹo kiểm tra thời điểm tưới chuẩn nhất: bóp nhẹ các lá già phía dưới, thấy lá hơi mềm và có nếp nhăn nhỏ thì mới tưới.",
+    "source_ref": "Cẩm nang Sen Đá & Xương Rồng Khí hậu Nhiệt đới — Chương 2",
+    "table_data": {
+      "headers": [
+        "Triệu chứng sen đá",
+        "Nguyên nhân chính",
+        "Cách khắc phục",
+        "Phòng ngừa"
+      ],
+      "rows": [
+        [
+          "Lá dưới trong suốt, rụng khi chạm",
+          "Úng nước, giá thể quá ẩm",
+          "Ngưng tưới ngay, tỉa lá nhũn, thay đất đá",
+          "Dùng 60–70% đá pumice/perlite"
+        ],
+        [
+          "Lá khô quắt, nhăn đều cả bụi",
+          "Thiếu nước kéo dài",
+          "Tưới ngấm đáy 10 phút rồi để ráo",
+          "Tưới định kỳ 7–12 ngày/lần"
+        ],
+        [
+          "Thân cao lêu nghêu, lá thưa",
+          "Thiếu nắng (etiolation)",
+          "Đưa ra nắng sớm tăng dần mỗi ngày",
+          "Đảm bảo 4–6h sáng mạnh/ngày"
+        ],
+        [
+          "Đốm nâu sần khô trên lá",
+          "Cháy nắng trưa đột ngột",
+          "Che lưới lan 30–50% giờ 11h–15h",
+          "Thuần nắng từ từ trong 1–2 tuần"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-14",
+    "title": "Chăm sóc cây nội thất phòng máy lạnh (Kim tiền, Lưỡi hổ, Trầu bà, Lan ý)",
+    "keywords": [
+      "phòng máy lạnh",
+      "phong may lanh",
+      "điều hòa",
+      "dieu hoa",
+      "kim tiền",
+      "kim tien",
+      "lưỡi hổ",
+      "luoi ho",
+      "trầu bà",
+      "trau ba",
+      "lan ý",
+      "lan y",
+      "văn phòng",
+      "van phong",
+      "cây trong phòng",
+      "khô đầu lá",
+      "kho dau la"
+    ],
+    "summary_voice": "Cây đặt trong phòng máy lạnh thường gặp không khí khô, ít gió tự nhiên và ánh sáng yếu nên đất rất lâu khô. Bác hãy đặt chậu tránh luồng gió lạnh thổi trực tiếp, giảm một nửa tần suất tưới và lau bụi mặt lá mỗi 2 tuần để cây thở tốt. Bảng hướng dẫn chăm riêng cho Kim tiền, Lưỡi hổ, Trầu bà và Lan ý đã có trên màn hình.",
+    "content": "Độ ẩm phòng điều hòa thấp dễ làm khô cháy đầu lá ở các dòng lá mỏng như Lan ý hoặc Đuôi công. Cách khắc phục đơn giản là đặt chậu trên một khay sỏi đổ ít nước (đáy chậu không chạm nước) để tạo ẩm cục bộ xung quanh tán. Mỗi 2–3 tuần, nên mang cây ra hành lang có ánh sáng tán xạ dịu khoảng 1 buổi sáng để cây quang hợp bù sức.",
+    "source_ref": "Thiết kế & Bảo dưỡng Cây xanh Văn phòng — Chương 4: Môi trường Điều hòa",
+    "table_data": {
+      "headers": [
+        "Loại cây nội thất",
+        "Lịch tưới phòng lạnh",
+        "Lưu ý ánh sáng & vị trí",
+        "Mẹo giữ lá bóng đẹp"
+      ],
+      "rows": [
+        [
+          "Lưỡi hổ (Sansevieria)",
+          "10–14 ngày/lần",
+          "Chịu sáng yếu rất tốt, cực sợ úng",
+          "Lau sạch bụi bằng khăn ẩm 2 tuần/lần"
+        ],
+        [
+          "Kim tiền (Zamioculcas)",
+          "10–14 ngày/lần",
+          "Ánh sáng tán xạ hoặc đèn văn phòng",
+          "Tưới quanh mép chậu, tránh đổ vào củ"
+        ],
+        [
+          "Trầu bà xanh / cẩm thạch",
+          "5–7 ngày/lần",
+          "Tránh nắng gắt, hợp treo cao/bàn làm việc",
+          "Tỉa lá già vàng để đọt non xum xuê"
+        ],
+        [
+          "Lan ý (Spathiphyllum)",
+          "4–5 ngày/lần",
+          "Thích ẩm vừa, tránh gió máy lạnh trực tiếp",
+          "Phun sương nhẹ quanh tán khi trời khô"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-15",
+    "title": "Chăm sóc Tùng La Hán, Sanh, Si, Lộc Vừng & cây kiểng cổ ngoài trời",
+    "keywords": [
+      "tùng la hán",
+      "tung la han",
+      "sanh",
+      "si",
+      "lộc vừng",
+      "loc vung",
+      "kiểng cổ",
+      "kieng co",
+      "cây sân vườn",
+      "cay san vuon",
+      "tạo tán",
+      "tao tan",
+      "lộc vừng ra hoa",
+      "bón phân bonsai"
+    ],
+    "summary_voice": "Nhóm kiểng cổ ngoài trời như Tùng La Hán, Sanh, Si và Lộc Vừng cần nắng trực tiếp đầy đủ và kiểm soát nước cẩn thận để thân gốc già đẹp, cành dăm dày. Riêng Tùng La Hán ưa đất thoát nước nhanh và không thích thay đất quá thường xuyên, còn Lộc Vừng cần đủ ẩm mùa ra hoa. Bảng đối chiếu cách chăm từng loại đã hiện trên màn hình.",
+    "content": "Với các dòng kiểng lá lớn trồng chậu xi măng, sai lầm phổ biến là tưới quá ít chỉ ướt mặt đất hoặc để rễ ăn xuống đáy bít lỗ thoát nước. Khi bấm tỉa định hình tay tán, nên giữ dáng tam giác cân đối và không cắt trụi toàn bộ lá trên cây Tùng La Hán cùng một lúc (có thể làm bỏ cành). Với Lộc Vừng muốn sai hoa, cuối năm có thể xiết nước nhẹ hoặc bón lân–kali kèm giữ nắng tốt.",
+    "source_ref": "Nghệ thuật Sinh vật cảnh Việt Nam — Chương 4: Kiểng Cổ & Bonsai Sân vườn",
+    "table_data": {
+      "headers": [
+        "Loại kiểng cổ",
+        "Nắng & Nước chuẩn",
+        "Chu kỳ thay đất / tỉa",
+        "Bí quyết giữ dáng đẹp"
+      ],
+      "rows": [
+        [
+          "Tùng La Hán",
+          "Nắng mạnh, đất ráo mới tưới",
+          "Thay đất 2–3 năm/lần, giữ bầu cũ",
+          "Ngắt đọt non giữ tán đĩa đều tay"
+        ],
+        [
+          "Sanh / Si bonsai",
+          "Nắng tốt, tưới đẫm 1 lần/ngày",
+          "Tỉa dăm 2–3 tháng/lần, vặt lá định kỳ",
+          "Kiểm soát rễ gió, lau sạch rêu mốc thân"
+        ],
+        [
+          "Lộc Vừng",
+          "Nắng trực tiếp, thích ẩm vùng gốc",
+          "Cắt cành già sau đợt hoa",
+          "Bón lân–kali trước mùa hoa 1–2 tháng"
+        ],
+        [
+          "Chăm gốc & bệ rễ",
+          "Tránh nắng thiêu cháy mặt rễ mới",
+          "Đắp rêu giữ ẩm nhẹ mùa hè",
+          "Kê chân chậu cách nền để thoát nước"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-16",
+    "title": "Kỹ thuật nhân giống cây cảnh tại nhà (giâm cành, chiết cành, tách bụi)",
+    "keywords": [
+      "nhân giống",
+      "nhan giong",
+      "giâm cành",
+      "giam canh",
+      "chiết cành",
+      "chiet canh",
+      "tách bụi",
+      "tach bui",
+      "ra rễ",
+      "ra re",
+      "kích rễ",
+      "kich re",
+      "trồng từ cành",
+      "trong tu canh",
+      "giâm lá"
+    ],
+    "summary_voice": "Cách nhân giống dễ thành công nhất cho người chơi tại nhà là tách bụi với cây thân thảo, giâm cành với hoa hồng hay trầu bà, và chiết cành với mai vàng hay hoa giấy già. Luôn dùng kéo khử cồn cắt vát 45 độ, nhúng kích rễ hoặc bột quế rồi giữ ẩm dịu trong bóng râm mát 2 đến 4 tuần. Bảng so sánh 3 phương pháp nhân giống đã hiển thị trên màn hình.",
+    "content": "Chọn cành giâm bánh tẻ (không quá non dễ thối, không quá già khó ra rễ), dài 10–15 cm có 2–3 mắt lá. Tỉa bỏ bớt 2/3 số lá để giảm thoát hơi nước. Dùng giá thể giâm thật sạch và thoáng (cát sạch, perlite hoặc trấu hun pha xơ dừa). Tuyệt đối không bón phân hóa học khi cành giâm chưa mọc bộ rễ ổn định.",
+    "source_ref": "Cẩm nang Nhân giống Cây trồng Cảnh — Chương 2: Vô tính Cơ bản",
+    "table_data": {
+      "headers": [
+        "Phương pháp",
+        "Cây phù hợp nhất",
+        "Giá thể / Vật liệu",
+        "Thời gian ra rễ / sống"
+      ],
+      "rows": [
+        [
+          "Giâm cành",
+          "Hoa hồng, Trầu bà, Hoa giấy, Sứ, Mười giờ",
+          "Cát sạch / perlite / nước sạch",
+          "10–25 ngày"
+        ],
+        [
+          "Chiết cành",
+          "Mai vàng, Hoa giấy lớn, Bưởi cảnh, Sanh",
+          "Rễ lục bình / xơ dừa ẩm + nilon bó",
+          "4–8 tuần"
+        ],
+        [
+          "Tách bụi / cây con",
+          "Lưỡi hổ, Lan ý, Dương xỉ, Đuôi công, Sen đá",
+          "Giá thể trồng bình thường",
+          "Ổn định sau 7–14 ngày"
+        ],
+        [
+          "Giâm lá",
+          "Sen đá, Lưỡi hổ, Thu hải đường",
+          "Đất ráo phủ mặt, phun sương nhẹ",
+          "2–4 tuần nhú chồi con"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-17",
+    "title": "Mẹo ủ và dùng phân hữu cơ nhà bếp (dịch chuối, vỏ trứng, bã cà phê, nước vo gạo)",
+    "keywords": [
+      "nước vo gạo",
+      "nuoc vo gao",
+      "vỏ trứng",
+      "vo trung",
+      "bã cà phê",
+      "ba ca phe",
+      "dịch chuối",
+      "dich chuoi",
+      "vỏ chuối",
+      "vo chuoi",
+      "phân nhà bếp",
+      "phan nha bep",
+      "ủ rác nhà bếp",
+      "mẹo trồng cây",
+      "meo trong cay",
+      "phân tự làm"
+    ],
+    "summary_voice": "Vỏ chuối, vỏ trứng, bã cà phê và nước vo gạo đều là nguồn dinh dưỡng tự nhiên rất tốt nếu được ủ hoai trước khi tưới. Bác không nên đổ trực tiếp bã tươi hay nước vo gạo đặc vào chậu kín vì dễ lên men nóng rễ và thu hút ruồi nấm. Mình đã đưa bảng công thức ủ và liều pha chuẩn của 4 nguyên liệu nhà bếp lên màn hình.",
+    "content": "Mẹo an toàn nhất: nước vo gạo (lần 1–2) cho vào chai nhựa hở nhẹ nắp ủ 2–3 ngày đến khi có mùi chua dịu, rồi pha loãng tỷ lệ 1:2 với nước sạch trước khi tưới gốc (không tưới lên lá). Vỏ trứng rửa sạch, phơi/rang khô rồi giã mịn trộn vào đất giúp bổ sung canxi và ngăn ốc sên. Bã cà phê phải phơi khô và chỉ rắc thật mỏng 1 lần/tháng cho cây ưa chua nhẹ.",
+    "source_ref": "Kỹ thuật Làm vườn Bền vững tại Gia đình — Mục 3.1: Tái chế Dinh dưỡng",
+    "table_data": {
+      "headers": [
+        "Nguyên liệu nhà bếp",
+        "Dưỡng chất chính",
+        "Cách xử lý / pha chuẩn",
+        "Tần suất dùng an toàn"
+      ],
+      "rows": [
+        [
+          "Nước vo gạo",
+          "Vitamin nhóm B, tinh bột, vi lượng",
+          "Ủ 2–3 ngày, pha loãng 1:2 nước sạch",
+          "1 lần / 7–10 ngày"
+        ],
+        [
+          "Vỏ chuối (dịch chuối)",
+          "Kali (K), lân nhẹ giúp hoa bền màu",
+          "Cắt nhỏ ngâm nước 3–5 ngày, lọc pha 1:5",
+          "2 tuần/lần (giai đoạn hoa)"
+        ],
+        [
+          "Vỏ trứng gà/vịt",
+          "Canxi (Ca) cứng thân, chống rụng nụ",
+          "Rửa sạch, sấy khô, nghiền bột trộn đất",
+          "1–2 tháng/lần"
+        ],
+        [
+          "Bã cà phê",
+          "Đạm hữu cơ nhẹ, hơi chua đất",
+          "Phơi khô tơi, trộn lớp mỏng mặt chậu",
+          "1 lần/tháng (không rải dày)"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-18",
+    "title": "Mẹo dùng nguyên liệu tự nhiên chăm cây (bột quế, nha đam, tỏi ớt, baking soda)",
+    "keywords": [
+      "bột quế",
+      "bot que",
+      "nha đam",
+      "nha dam",
+      "lô hội",
+      "lo hoi",
+      "tỏi ớt",
+      "toi ot",
+      "baking soda",
+      "mẹo tự nhiên",
+      "meo tu nhien",
+      "kích rễ tự nhiên",
+      "chống nấm tự nhiên",
+      "gừng",
+      "sát khuẩn vết cắt"
+    ],
+    "summary_voice": "Các nguyên liệu sẵn có trong bếp như bột quế, gel nha đam, dung dịch tỏi ớt và baking soda rất hữu ích cho mẹo chăm cây an toàn. Bột quế giúp sát khuẩn vết cắt và kích rễ nhẹ, gel nha đam giàu vitamin phục hồi cây yếu, còn tỏi ớt xua đuổi rệp và sâu ăn lá. Bảng cách pha và công dụng từng loại đã hiện trên màn hình.",
+    "content": "Tuy là nguyên liệu tự nhiên nhưng vẫn phải pha đúng nồng độ loãng và phun vào chiều mát (sau 17h30) để không gây bỏng lá. Trước khi phun toàn bộ tán cây, hãy thử nghiệm trên 1–2 lá trước 24 giờ. Riêng baking soda chỉ dùng khi phát hiện nấm phấn trắng, không phun lạm dụng nhiều tuần liên tiếp vì có thể làm tăng độ kiềm của đất.",
+    "source_ref": "Cẩm nang Mẹo Làm vườn Sinh học & An toàn — Chương 1",
+    "table_data": {
+      "headers": [
+        "Nguyên liệu",
+        "Công dụng chính",
+        "Tỷ lệ pha / Cách dùng",
+        "Lưu ý an toàn"
+      ],
+      "rows": [
+        [
+          "Bột quế nguyên chất",
+          "Kháng nấm, sát khuẩn mặt cắt, kích rễ nhẹ",
+          "Chấm trực tiếp lên vết cắt hoặc rắc mỏng mặt đất",
+          "Không trộn quá nhiều sát rễ non"
+        ],
+        [
+          "Gel nha đam (lô hội)",
+          "Kích rễ giâm cành, dưỡng sức cây sau thay chậu",
+          "Xay 100g thịt nha đam + 1 lít nước, lọc tưới",
+          "Dùng hết trong 24 giờ"
+        ],
+        [
+          "Dung dịch tỏi – ớt – gừng",
+          "Xua đuổi rệp, sâu ăn lá, bọ trĩ",
+          "Ngâm rượu 1 tuần, pha 10ml/lít nước + vài giọt xà phòng",
+          "Phun chiều mát, tránh vào mắt"
+        ],
+        [
+          "Baking soda",
+          "Trị nấm phấn trắng nhẹ trên lá",
+          "1/2 muỗng cà phê + 1 lít nước + 2 giọt dầu ăn",
+          "Không phun quá 1 lần/tuần"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-19",
+    "title": "Xử lý cây cảnh mới mua từ nhà vườn về không bị sốc rễ & rụng lá",
+    "keywords": [
+      "cây mới mua",
+      "cay moi mua",
+      "mới mua về",
+      "moi mua ve",
+      "nhà vườn",
+      "nha vuon",
+      "sốc môi trường",
+      "soc moi truong",
+      "thuần cây",
+      "thuan cay",
+      "thay chậu cây mới mua",
+      "rụng lá sau mua",
+      "dưỡng cây mới"
+    ],
+    "summary_voice": "Cây mới mua về thường bị sốc sáng và sốc ẩm do môi trường nhà khác với nhà vườn, vì vậy bác khoan vội thay chậu hoặc bón phân ngay. Hãy đặt cây nơi râm mát thoáng gió 5 đến 7 ngày để thích nghi, chỉ tưới vừa ẩm rồi mới sang chậu nếu cần. Bảng quy trình thuần cây 4 bước an toàn đã hiển thị trên màn hình.",
+    "content": "Nếu bầu cây mới mua vẫn đang đẹp và còn ẩm, giữ nguyên chậu cũ 1–2 tuần đầu; chỉ nên cách ly xa các cây sẵn có ở nhà để theo dõi sâu bệnh (rệp sáp, nhện đỏ) tránh lây lan. Khi thấy cây nhú chồi khỏe và lá đứng dáng, bác mới thay sang chậu đẹp và bắt đầu tưới loãng B1 hoặc rong biển.",
+    "source_ref": "Hướng dẫn Dưỡng Cây Cảnh Đô thị — Mục 1.3: Quy trình Cách ly & Thuần cây",
+    "table_data": {
+      "headers": [
+        "Mốc thời gian",
+        "Việc cần làm",
+        "Việc tuyệt đối tránh",
+        "Mục tiêu"
+      ],
+      "rows": [
+        [
+          "Ngày 1–2",
+          "Kiểm tra sâu bệnh mặt dưới lá, để râm mát",
+          "Không để nắng gắt ngay, không để gần cây cũ",
+          "Cách ly mầm bệnh, giảm sốc nhiệt"
+        ],
+        [
+          "Ngày 3–7",
+          "Tưới nhẹ khi mặt đất khô, tăng sáng từ từ",
+          "Không bón NPK, không vội nhổ thay đất",
+          "Giúp rễ thích nghi vi khí hậu mới"
+        ],
+        [
+          "Ngày 8–14",
+          "Đưa vào vị trí cố định, sang chậu nếu rễ chật",
+          "Không cắt bỏ quá 20% rễ bầu cũ",
+          "Ổn định form dáng, lên chậu mới"
+        ],
+        [
+          "Sau tuần 3",
+          "Bắt đầu tưới B1 / hữu cơ loãng 1/2 liều",
+          "Tránh bón phân đậm đặc lần đầu",
+          "Cây bật đọt mới bền khỏe"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-20",
+    "title": "Chăm sóc cây cảnh mùa mưa bão, độ ẩm cao & phòng nấm thối nhũn",
+    "keywords": [
+      "mùa mưa",
+      "mua mua",
+      "mưa bão",
+      "mua bao",
+      "ngập nước",
+      "ngap nuoc",
+      "mưa dầm",
+      "mua dam",
+      "thối nhũn",
+      "thoi nhun",
+      "độ ẩm cao",
+      "do am cao",
+      "che mưa cho cây",
+      "nấm mùa mưa"
+    ],
+    "summary_voice": "Mùa mưa kéo dài làm giá thể luôn ẩm ướt, ít nắng và dễ bùng phát nấm thối nhũn, đốm lá và úng rễ. Bác hãy kê cao đáy chậu khỏi nền đọng nước, đổ bỏ đĩa hứng nước, cắt tỉa cành lá trong tán cho thông thoáng và ngưng bón đạm cao. Mình đã đưa bảng phòng chống úng và nấm mùa mưa lên màn hình.",
+    "content": "Sau những cơn mưa đầu mùa chứa lượng axit và bụi bẩn cao, nên xịt nhẹ nước sạch rửa tán lá khi tạnh mưa. Với các dòng cực sợ úng như sen đá, sứ thái, hoa lan Hồ Điệp, cần di chuyển vào dưới mái hiên có che mưa hoặc lắp tấm lấy sáng. Có thể phòng nấm định kỳ mỗi 2 tuần bằng Trichoderma tưới gốc.",
+    "source_ref": "Quản lý Vườn Cảnh theo Mùa ở Việt Nam — Chương 2: Mùa Mưa & Gió bão",
+    "table_data": {
+      "headers": [
+        "Hạng mục phòng hộ",
+        "Biện pháp trước & trong mùa mưa",
+        "Nhóm cây cần che gấp",
+        "Tần suất kiểm tra"
+      ],
+      "rows": [
+        [
+          "Thoát nước đáy chậu",
+          "Kê gạch chân chậu, bỏ đĩa hứng, thông lỗ đáy",
+          "Tất cả cây trồng chậu",
+          "Sau mỗi đợt mưa lớn"
+        ],
+        [
+          "Cắt tỉa thông tán",
+          "Tỉa nhánh yếu, lá già sát mặt đất",
+          "Hoa hồng, Lan, Mai vàng",
+          "Đầu mùa mưa"
+        ],
+        [
+          "Phòng nấm sinh học",
+          "Tưới Trichoderma gốc, Nano đồng/bạc lá",
+          "Hồ Điệp, Sứ Thái, Sen đá",
+          "10–14 ngày/lần"
+        ],
+        [
+          "Điều chỉnh phân bón",
+          "Giảm 50% phân đạm, tăng nhẹ kali/canxi",
+          "Tránh vọt đọt mềm dễ gãy & nấm",
+          "Suốt mùa mưa dầm"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-21",
+    "title": "Chống sốc nhiệt và cháy lá cho cây cảnh mùa nắng nóng cao điểm",
+    "keywords": [
+      "nắng nóng",
+      "nang nong",
+      "mùa hè",
+      "mua he",
+      "cháy nắng",
+      "chay nang",
+      "sốc nhiệt",
+      "soc nhiet",
+      "héo buổi trưa",
+      "heo buoi trua",
+      "lưới lan",
+      "luoi lan",
+      "che nắng",
+      "che nang",
+      "giữ ẩm mùa nắng"
+    ],
+    "summary_voice": "Vào những ngày nắng nóng trên 36 độ C, tuyệt đối không tưới nước vào giữa trưa vì nước nóng lên sẽ luộc chín rễ non và gây cháy lá. Bác hãy tưới đẫm vào sáng sớm trước 7 giờ 30 và chiều mát sau 17 giờ, che lưới lan 50 phần trăm cho cây nhạy cảm và phủ rơm hoặc vỏ thông mỏng giữ ẩm mặt chậu. Bảng xử lý mùa nắng nóng đã hiện trên màn hình.",
+    "content": "Chậu nhựa đen hoặc chậu kim loại đặt trực tiếp dưới nền xi măng/gạch nóng có thể làm nhiệt độ đất vượt 45°C gây chết rễ tơ. Mẹo rất hiệu quả là kê chậu cách mặt sàn bằng chân đế hoặc bọc lớp xơ dừa/chậu gốm sáng màu bên ngoài. Tạm ngưng bón phân hóa học nồng độ cao trong đợt nắng gay gắt để cây không bị mất nước thêm.",
+    "source_ref": "Quản lý Vườn Cảnh theo Mùa ở Việt Nam — Chương 1: Chống Nóng & Khô hạn",
+    "table_data": {
+      "headers": [
+        "Biện pháp chống nóng",
+        "Cách thực hiện đúng",
+        "Lưu ý quan trọng",
+        "Nhóm cây ưu tiên"
+      ],
+      "rows": [
+        [
+          "Giờ tưới an toàn",
+          "Sáng 5h30–7h30 & chiều 17h–18h30",
+          "Không tưới khi đất đang nóng rẫy giữa trưa",
+          "Hoa ban công, Bonsai, Rau cảnh"
+        ],
+        [
+          "Che giảm bức xạ",
+          "Căng lưới lan đen 40–50% hướng Tây",
+          "Đảm bảo gió vẫn lưu thông mát",
+          "Lan, Dương xỉ, Sen đá, Hồng"
+        ],
+        [
+          "Phủ giữ ẩm mặt bầu",
+          "Rải vỏ thông / xơ dừa / sỏi nhẹ dày 2 cm",
+          "Chừa khoảng hở 2 cm quanh cổ thân",
+          "Chậu sân thượng, cây lá mỏng"
+        ],
+        [
+          "Hạ nhiệt mặt sàn",
+          "Kê gạch chân chậu, phun nước làm mát nền",
+          "Ngưng phân NPK đặc đợt nắng đỉnh điểm",
+          "Chậu nhựa tối màu, chậu xi măng"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-22",
+    "title": "Chăm sóc và giữ ấm cây cảnh mùa lạnh / mùa đông miền Bắc & vùng cao",
+    "keywords": [
+      "mùa lạnh",
+      "mua lanh",
+      "mùa đông",
+      "mua dong",
+      "rét đậm",
+      "ret dam",
+      "miền bắc",
+      "mien bac",
+      "đà lạt",
+      "da lat",
+      "sương muối",
+      "suong muoi",
+      "giữ ấm cây",
+      "giu am cay",
+      "lạnh rụng lá"
+    ],
+    "summary_voice": "Khi nhiệt độ xuống dưới 15 độ C, đa số cây cảnh nhiệt đới bước vào trạng thái ngủ nghỉ, hút nước rất chậm nên rất dễ bị úng lạnh. Bác hãy giảm hẳn lượng nước tưới, chuyển sang tưới vào buổi trưa ấm từ 10 giờ đến 14 giờ, ngưng bón phân đạm và che chắn gió bấc lùa. Bảng hướng dẫn chăm cây mùa lạnh đã hiển thị trên màn hình.",
+    "content": "Sai lầm hay gặp mùa đông là vẫn tưới sáng sớm bằng nước lạnh buốt khiến bộ rễ bị sốc nhiệt và rụng lá hàng loạt. Hãy dùng nước đã để qua đêm ở nhiệt độ phòng (hết buốt) để tưới. Với cây hoa ưa mát (Cúc, Dạ yến thảo, Đỗ quyên, Cẩm tú cầu), mùa lạnh lại là mùa phát triển rực rỡ nhất; chỉ cần che sương muối ban đêm cho các giống lá mềm nhiệt đới.",
+    "source_ref": "Quản lý Vườn Cảnh theo Mùa ở Việt Nam — Chương 3: Vùng Rét đậm & Cao nguyên",
+    "table_data": {
+      "headers": [
+        "Yếu tố điều chỉnh",
+        "Khi trời lạnh < 15°C",
+        "Lý do sinh lý",
+        "Nhóm cây cần lưu ý"
+      ],
+      "rows": [
+        [
+          "Giờ tưới nước",
+          "Buổi trưa ấm 10h–14h bằng nước hết lạnh",
+          "Tránh sốc lạnh rễ & đọng ẩm đêm",
+          "Cây nhiệt đới (Trầu bà, Lan, Sứ)"
+        ],
+        [
+          "Tần suất tưới",
+          "Giảm 50–70% so với mùa hè",
+          "Đất bay hơi chậm, cây nghỉ sinh trưởng",
+          "Kim tiền, Lưỡi hổ, Mai vàng"
+        ],
+        [
+          "Phân bón",
+          "Ngưng NPK giàu đạm, giữ lân/kali nhẹ",
+          "Đọt non mùa rét rất dễ táp lá",
+          "Cây nội thất & kiểng nhiệt đới"
+        ],
+        [
+          "Che chắn gió",
+          "Kéo vào góc khuất gió bấc, che sương muối",
+          "Giảm hiện tượng cháy lạnh đầu lá",
+          "Lan Hồ Điệp, Trầu bà lá xẻ"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-23",
+    "title": "Trồng và chăm sóc cây cảnh thủy sinh (Trầu bà, Phát tài, Phú quý, Lan ý)",
+    "keywords": [
+      "thủy sinh",
+      "thuy sinh",
+      "trồng trong nước",
+      "trong trong nuoc",
+      "nước sạch",
+      "nuoc sach",
+      "phát tài",
+      "phat tai",
+      "trầu bà nước",
+      "trau ba nuoc",
+      "bình thủy tinh",
+      "thay nước thủy sinh",
+      "dung dịch thủy sinh",
+      "rễ bị nhớt",
+      "re bi nhot"
+    ],
+    "summary_voice": "Cây cảnh thủy sinh rất gọn sạch cho bàn làm việc, nhưng điều quan trọng nhất là chỉ để ngập khoảng 1/3 đến 1/2 bộ rễ để phần rễ trên vẫn lấy được oxy. Bác nên thay nước mỗi 7 đến 10 ngày bằng nước sạch hết clo và nhỏ 1 đến 2 giọt dinh dưỡng thủy sinh mỗi 2 tuần. Bảng xử lý nhớt rễ và lịch chăm cây thủy sinh đã hiện trên màn hình.",
+    "content": "Nếu dùng nước máy, hãy để lắng trong xô mở nắp qua 24 giờ cho bay hết clo trước khi đổ vào bình. Khi thấy rễ cây bị nhớt, ngả nâu hoặc nước có mùi, lấy cây ra rửa nhẹ dưới vòi nước sạch, cắt bỏ rễ hư, cọ sạch rêu xanh thành bình rồi ngâm nước mới có vài giọt dung dịch oxy già pha rất loãng (1–2 ml/lít) trong 10 phút.",
+    "source_ref": "Hướng dẫn Trồng Cây Nội thất Thủy sinh Gia đình — Chương 1",
+    "table_data": {
+      "headers": [
+        "Hạng mục",
+        "Quy chuẩn thủy sinh",
+        "Khi gặp rêu xanh / nhớt rễ",
+        "Mẹo tăng thẩm mỹ"
+      ],
+      "rows": [
+        [
+          "Mực nước chuẩn",
+          "Ngập 1/3–1/2 bộ rễ, thân cổ rễ thoáng",
+          "Không đổ ngập kín thân gây thối",
+          "Cố định bằng sỏi trắng đã rửa sạch"
+        ],
+        [
+          "Lịch thay nước",
+          "Mỗi 7–10 ngày/lần (mùa nóng 5–7 ngày)",
+          "Rửa sạch bình & rễ dưới vòi chảy nhẹ",
+          "Để nước máy bay clo 24 giờ"
+        ],
+        [
+          "Dinh dưỡng",
+          "Dung dịch thủy sinh pha rất loãng",
+          "Không dùng NPK hạt đặc dễ cháy rễ",
+          "Nhỏ 1–2 lần/tháng khi thay nước"
+        ],
+        [
+          "Ánh sáng",
+          "Sáng tán xạ, tránh nắng gắt chiếu thẳng bình",
+          "Nắng gắt làm mọc tảo xanh rất nhanh",
+          "Dùng bình tối màu hoặc che phần rễ"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-24",
+    "title": "Cứu cây cảnh bị cháy phân (sốc phân hóa học) & kỹ thuật rửa mặn giá thể",
+    "keywords": [
+      "cháy phân",
+      "chay phan",
+      "sốc phân",
+      "soc phan",
+      "bón quá liều",
+      "bon qua lieu",
+      "rửa mặn",
+      "rua man",
+      "rửa phân",
+      "rua phan",
+      "đóng muối trắng",
+      "cháy đầu lá",
+      "chay dau la",
+      "ngộ độc phân",
+      "ngo doc phan"
+    ],
+    "summary_voice": "Khi thấy mép lá cháy nâu khô đồng loạt ngay sau khi bón phân hoặc mặt đất có váng muối trắng, cây đã bị cháy phân do quá liều. Bác hãy xử lý ngay bằng cách tưới xả nước sạch liên tục gấp 3 đến 4 lần thể tích chậu để rửa trôi muối dư, sau đó đặt cây nơi râm mát và ngưng mọi loại phân ít nhất 1 tháng. Bảng quy trình cấp cứu đang hiển thị trên màn hình.",
+    "content": "Phân hóa học quá đặc tạo áp suất thẩm thấu ngược rút nước từ rễ cây ra đất khiến lá héo rũ dù đất vẫn ẩm. Nếu tình trạng nặng và đất có mùi phân gắt, tốt nhất nên nhổ bầu rũ bớt đất cũ nhiễm phân, rửa nhẹ rễ và thay giá thể mới sạch. Luôn nhớ: 'thà bón thiếu còn hơn bón thừa'.",
+    "source_ref": "Sổ tay Dinh dưỡng Cây cảnh — Mục 4.3: Cấp cứu Ngộ độc Muối & Phân",
+    "table_data": {
+      "headers": [
+        "Mức độ cháy phân",
+        "Dấu hiệu nhận biết",
+        "Thao tác cấp cứu ngay",
+        "Thời gian cách ly phân"
+      ],
+      "rows": [
+        [
+          "Nhẹ",
+          "Cháy nhẹ chóp lá già, cặn trắng mặt đất",
+          "Xả nước sạch chảy đáy 3–4 lần thể tích chậu",
+          "Ngưng phân 3–4 tuần"
+        ],
+        [
+          "Trung bình",
+          "Mép lá cháy nâu loang rộng, rụng lá non",
+          "Xả nước mạnh + cạo bỏ lớp đất mặt 2 cm",
+          "Ngưng phân 4–6 tuần"
+        ],
+        [
+          "Nặng",
+          "Héo rũ cả cây sau bón 1–2 ngày, rễ sẫm giòn",
+          "Nhổ bầu, cắt rễ cháy, thay toàn bộ giá thể mới",
+          "Ngưng phân 6–8 tuần, chỉ tưới nước"
+        ],
+        [
+          "Phục hồi",
+          "Bắt đầu nhú chồi xanh mới",
+          "Tưới rất loãng B1 hoặc rong biển 1/3 liều",
+          "Quay lại bón 1/2 liều khuyến cáo"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-25",
+    "title": "Kiểm soát độ pH đất & cải tạo đất chậu chai cứng, đóng rêu xanh",
+    "keywords": [
+      "độ ph",
+      "do ph",
+      "ph đất",
+      "ph dat",
+      "đất chai cứng",
+      "dat chai cung",
+      "đất đóng rêu",
+      "dat dong reu",
+      "rêu xanh mặt đất",
+      "cải tạo đất",
+      "cai tao dat",
+      "bón vôi",
+      "bon voi",
+      "đất chua",
+      "dat chua",
+      "đất kiềm"
+    ],
+    "summary_voice": "Đa số cây cảnh phát triển và hấp thu phân tốt nhất khi độ pH đất nằm trong khoảng 5.8 đến 6.8. Nếu mặt chậu bị nén cứng, nước thấm chậm và đóng rêu xanh là dấu hiệu đất đã bí khí và quá ẩm chua. Bác có thể xới nhẹ lớp mặt, bổ sung phân trùn quế, trấu hun và rắc một chút vôi nông nghiệp để cân bằng lại. Bảng xử lý chi tiết đã hiện trên màn hình.",
+    "content": "Không cần bón thật nhiều phân nếu pH đất bị lệch vì rễ cây sẽ bị 'khóa dinh dưỡng', dẫn đến vàng gân lá dù đất vẫn đủ phân. Mẹo cải tạo nhanh mà không phải nhổ cả cây: dùng đũa xăm nhẹ 4–5 lỗ thoáng khí gần mép chậu, cạo bỏ lớp rêu xanh mặt trên dày 2 cm rồi thay bằng hỗn hợp đất mới tơi xốp trộn phân trùn quế.",
+    "source_ref": "Tài liệu Vật tư & Giá thể Làm vườn Đô thị — Mục 2.2: pH & Cấu trúc Đất",
+    "table_data": {
+      "headers": [
+        "Tình trạng đất chậu",
+        "Nguyên nhân chính",
+        "Cách cải tạo tại chỗ",
+        "Độ pH mục tiêu"
+      ],
+      "rows": [
+        [
+          "Đất chai cứng, nước đọng mặt",
+          "Bí khí, thiếu chất hữu cơ tơi xốp",
+          "Xới nhẹ mặt + thêm trấu hun, perlite, trùn quế",
+          "6.0–6.5"
+        ],
+        [
+          "Đóng rêu xanh dày mặt chậu",
+          "Đất quá ẩm, thiếu sáng, lưu thông khí kém",
+          "Cạo lớp rêu 2 cm, giãn lịch tưới, tăng thoáng gió",
+          "5.8–6.5"
+        ],
+        [
+          "Đất quá chua (pH < 5.2)",
+          "Tưới nước mưa lâu, bã cà phê / phân hóa học",
+          "Rắc vôi nông nghiệp (dolomite) liều rất nhỏ",
+          "Điều chỉnh lên 6.0"
+        ],
+        [
+          "Đất quá kiềm (pH > 7.5)",
+          "Nước máy cứng, lạm dụng vôi / baking soda",
+          "Bổ sung rêu than bùn (peat moss) / phân hữu cơ",
+          "Hạ xuống 6.0–6.5"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-26",
+    "title": "Trị ruồi nấm, kiến, ốc sên và sên trần trong chậu cây cảnh an toàn",
+    "keywords": [
+      "ruồi nấm",
+      "ruoi nam",
+      "ruồi đất",
+      "ruoi dat",
+      "kiến",
+      "kien",
+      "ốc sên",
+      "oc sen",
+      "sên trần",
+      "sen tran",
+      "cuốn chiếu",
+      "cuon chieu",
+      "côn trùng trong đất",
+      "bẫy dính vàng",
+      "bay dinh vang",
+      "gián đất"
+    ],
+    "summary_voice": "Ruồi nấm bay quanh chậu xuất hiện khi đất quá ẩm và giàu rác hữu cơ chưa hoai, còn kiến thường là dấu hiệu báo cây đang có rệp sáp. Bác hãy để mặt đất khô ráo hơn, cắm bẫy dính màu vàng bắt ruồi trưởng thành và rải lớp sỏi mỏng phủ mặt chậu. Với ốc sên có thể đặt bẫy bia hoặc rắc vỏ trứng giã vụn quanh gốc. Bảng cách trị an toàn đã hiện trên màn hình.",
+    "content": "Mẹo tự nhiên diệt ấu trùng ruồi nấm dưới đất: để lớp đất mặt sâu 3–4 cm khô hẳn rồi rắc một lớp bột quế hoặc cát khô mịn phủ kín mặt chậu để ruồi không đẻ trứng xuống được. Tuyệt đối tránh đổ bã trà, bã cà phê ẩm ướt dày lên mặt chậu trong nhà vì đây là ổ sinh sản lý tưởng của ruồi nấm.",
+    "source_ref": "Hướng dẫn Bảo vệ Thực vật Sinh học Đô thị — Mục 5.4: Côn trùng trong Đất",
+    "table_data": {
+      "headers": [
+        "Sinh vật gây hại",
+        "Nguyên nhân thu hút",
+        "Cách xử lý an toàn trong nhà",
+        "Cách phòng tái phát"
+      ],
+      "rows": [
+        [
+          "Ruồi nấm (Fungus gnats)",
+          "Đất luôn ẩm, hữu cơ tươi trên mặt",
+          "Phủ cát khô/sỏi 2 cm + cắm bẫy dính vàng",
+          "Giãn lịch tưới, không đổ bã ướt"
+        ],
+        [
+          "Kiến làm tổ trong chậu",
+          "Nuôi rệp sáp hoặc đất khô ấm",
+          "Kiểm tra & diệt rệp sáp trước, xịt nước quế/chanh",
+          "Không đặt sát nền có vết thức ăn"
+        ],
+        [
+          "Ốc sên & sên trần",
+          "Ẩm ướt, ban đêm cắn thủng lá non",
+          "Bẫy chén bia chôn sát mặt đất / bắt tối",
+          "Rắc vỏ trứng giã hoặc dọn lá mục"
+        ],
+        [
+          "Cuốn chiếu / sâu đất",
+          "Đất cũ quá mục, đáy chậu đọng ẩm",
+          "Tưới loãng nước xà phòng sinh học / thay đất",
+          "Kê chậu thoáng đáy, phơi đất trước trồng"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-27",
+    "title": "Chăm sóc cây hoa ban công (Cúc, Dạ yến thảo, Mười giờ, Dừa cạn) nở rộ",
+    "keywords": [
+      "hoa ban công",
+      "hoa ban cong",
+      "dạ yến thảo",
+      "da yen thao",
+      "hoa mười giờ",
+      "hoa muoi gio",
+      "dừa cạn",
+      "dua can",
+      "hoa cúc",
+      "hoa cuc",
+      "bấm ngọn hoa",
+      "bam ngon hoa",
+      "hoa nở rộ",
+      "hoa no ro",
+      "tỉa hoa tàn"
+    ],
+    "summary_voice": "Bí quyết giúp hoa ban công như Dạ yến thảo, Cúc, Mười giờ và Dừa cạn nở sai hoa là thường xuyên bấm ngọn sớm để đẻ nhiều nhánh và ngắt bỏ hoa tàn ngay khi héo. Các giống này đều cần nắng nhiều, đất tơi xốp và tưới gốc nhẹ mỗi sáng. Bảng chế độ chăm từng loại hoa ban công đã hiển thị trên màn hình.",
+    "content": "Nếu không ngắt hoa tàn, cây sẽ dồn sức nuôi hạt khiến nhanh tàn lụi và thưa bông dần. Khi trồng giỏ treo Dạ yến thảo hoặc Dừa cạn rủ, luôn để ý tưới nhẹ vào gốc (tránh dội nước lên cánh hoa mỏng dễ dập thối) và bón phân tan chậm hoặc phân giàu kali định kỳ 10–14 ngày/lần.",
+    "source_ref": "Cẩm nang Hoa Ban công & Sân thượng Đô thị — Chương 3",
+    "table_data": {
+      "headers": [
+        "Giống hoa ban công",
+        "Nắng & Nước",
+        "Kỹ thuật giữ hoa dày",
+        "Độ bền mỗi lứa hoa"
+      ],
+      "rows": [
+        [
+          "Dạ yến thảo",
+          "Nắng 4–6h, đất ẩm nhẹ, không úng",
+          "Ngắt bông tàn, bấm ngọn dài, bón 15-5-30",
+          "Liên tục 3–5 tháng"
+        ],
+        [
+          "Hoa Mười giờ",
+          "Nắng càng mạnh hoa càng rộ",
+          "Cắt gọn sau 2 tháng, giâm cành mới dễ sống",
+          "Quanh năm (nở sáng)"
+        ],
+        [
+          "Dừa cạn đứng / rủ",
+          "Nắng tốt, rất sợ tưới đẫm vào lá đêm",
+          "Đảm bảo thoáng gió, tránh nấm thân mùa mưa",
+          "Liên tục 4–8 tháng"
+        ],
+        [
+          "Cúc các loại",
+          "Nắng 5–6h, tưới đều gốc mỗi sáng",
+          "Bấm ngọn khi cây cao 15 cm để tròn tán",
+          "Nở bền 3–5 tuần/đợt"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-28",
+    "title": "Chăm sóc hoa ưa đất chua (Cẩm tú cầu, Đỗ quyên, Trà my) & đổi màu hoa",
+    "keywords": [
+      "cẩm tú cầu",
+      "cam tu cau",
+      "đỗ quyên",
+      "do quyen",
+      "trà my",
+      "tra my",
+      "đổi màu hoa",
+      "doi mau hoa",
+      "đất chua",
+      "dat chua",
+      "cẩm tú cầu xanh",
+      "cẩm tú cầu hồng",
+      "hoa ưa chua",
+      "phèn chua"
+    ],
+    "summary_voice": "Cẩm tú cầu, Đỗ quyên và Trà my là nhóm cây ưa đất chua nhẹ (pH 5.0 đến 5.8) và mát ẩm, rất nhạy với nước máy kiềm cao. Đặc biệt với Cẩm tú cầu, bác có thể đổi màu hoa bằng độ pH đất: đất chua cho hoa xanh dương, còn đất hơi kiềm cho hoa hồng hoặc tím phấn. Bảng hướng dẫn chăm và đổi màu hoa đã hiện trên màn hình.",
+    "content": "Tránh để nắng trưa gắt mùa hè chiếu thẳng vào tán lá Đỗ quyên và Cẩm tú cầu kẻo cây rũ lá và cháy viền. Nên trộn thêm lá mục, vỏ thông ủ hoặc rêu than bùn (peat moss) để giữ đất tơi xốp, chua nhẹ tự nhiên. Tưới bằng nước mưa hoặc nước lọc sẽ giúp bộ lá luôn xanh đậm và không bị vàng gân do thiếu sắt.",
+    "source_ref": "Giáo trình Cây hoa Á nhiệt đới & Đất chua — Mục 2.1",
+    "table_data": {
+      "headers": [
+        "Loại cây / Mục tiêu",
+        "Độ pH lý tưởng",
+        "Ánh sáng & Nước",
+        "Mẹo kỹ thuật đặc trưng"
+      ],
+      "rows": [
+        [
+          "Cẩm tú cầu hoa XANH",
+          "pH 5.0–5.5 (chua)",
+          "Sáng dịu 3–4h, thích ẩm đều",
+          "Bổ sung phèn chua / lưu huỳnh liều rất loãng"
+        ],
+        [
+          "Cẩm tú cầu hoa HỒNG",
+          "pH 6.5–7.0 (trung tính/kiềm nhẹ)",
+          "Tránh nắng trưa gắt >30°C",
+          "Rắc vôi nông nghiệp (dolomite) liều nhẹ"
+        ],
+        [
+          "Đỗ quyên",
+          "pH 4.5–5.5 (chua nhẹ)",
+          "Nắng sáng sớm, thoáng gió",
+          "Tưới nước mưa/nước sạch, ngắt hoa tàn nhẹ tay"
+        ],
+        [
+          "Trà my",
+          "pH 5.2–5.8",
+          "Tán xạ mát, ẩm vừa ổn định",
+          "Giữ ổn định đất khi có nụ kẻo rụng nụ"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-29",
+    "title": "Mẹo giữ ẩm tự động cho cây cảnh khi đi du lịch / vắng nhà 5–14 ngày",
+    "keywords": [
+      "đi du lịch",
+      "di du lich",
+      "vắng nhà",
+      "vang nha",
+      "đi công tác",
+      "di cong tac",
+      "tưới tự động",
+      "tuoi tu dong",
+      "giữ ẩm cho cây",
+      "giu am cho cay",
+      "dây bấc",
+      "day bac",
+      "úp chai nước",
+      "up chai nuoc",
+      "trông cây khi vắng"
+    ],
+    "summary_voice": "Trước khi đi du lịch 5 đến 14 ngày, bác hãy gom tất cả chậu cây vào nơi râm mát để giảm bay hơi nước và tỉa bớt lá già, hoa sắp tàn. Sau đó dùng mẹo bấc thấm nước tự động bằng sợi cotton nối từ xô nước sạch sang đất chậu, hoặc dùng chai nhựa đục lỗ nhỏ li ti cắm nhẹ vào đất. Bảng so sánh 4 mẹo giữ ẩm theo số ngày vắng nhà đã hiện trên màn hình.",
+    "content": "Tuyệt đối tránh ngâm cả chậu cây ngập sâu trong thau nước suốt cả tuần vì rễ sẽ ngộp oxy và thối rất nhanh. Luôn thử nghiệm tốc độ nhỏ giọt của chai nhựa hoặc bấc thấm trước ngày đi 1–2 ngày để đảm bảo lượng nước rỉ chậm đều. Với cây xương rồng/sen đá, không cần hệ thống tưới — chỉ cần đặt nơi mát ráo trước khi đi.",
+    "source_ref": "Mẹo Chăm sóc Cây Cảnh Gia đình Thực chiến — Chương 6: Giải pháp Vắng nhà",
+    "table_data": {
+      "headers": [
+        "Số ngày vắng nhà",
+        "Giải pháp giữ ẩm tối ưu",
+        "Cách lắp đặt nhanh",
+        "Nhóm cây phù hợp"
+      ],
+      "rows": [
+        [
+          "3–5 ngày",
+          "Tưới đẫm + dời vào râm + phủ rêu/vỏ thông",
+          "Gom cụm chậu cạnh nhau tăng ẩm",
+          "Hầu hết cây nội thất & ban công"
+        ],
+        [
+          "5–10 ngày",
+          "Hệ thống dây bấc thấm (cotton/len)",
+          "1 đầu ngâm xô nước cao hơn đáy, 1 đầu cắm đất",
+          "Cây ưa ẩm, Trầu bà, Hoa hồng"
+        ],
+        [
+          "7–14 ngày",
+          "Chai nước úp ngược + đầu nhỏ giọt chỉnh áp",
+          "Đục lỗ kim siêu nhỏ trên nắp hoặc dùng vòi hẹn",
+          "Chậu lớn, sân thượng, cây hoa"
+        ],
+        [
+          "Sen đá / Lưỡi hổ",
+          "Tưới 1 lần trước 2 ngày đi rồi để ráo",
+          "Không cần gắn dây hay chai nước",
+          "Mọi giống mọng nước chịu hạn"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "cc-30",
+    "title": "Chọn loại chậu trồng (đất nung, gốm, nhựa, xi măng) & lót đáy thoát nước chuẩn",
+    "keywords": [
+      "chọn chậu",
+      "chon chau",
+      "chậu đất nung",
+      "chau dat nung",
+      "chậu nhựa",
+      "chau nhua",
+      "chậu gốm",
+      "chau gom",
+      "chậu xi măng",
+      "chau xi mang",
+      "lỗ thoát nước",
+      "lo thoat nuoc",
+      "lót đáy chậu",
+      "lot day chau",
+      "kích thước chậu",
+      "kich thuoc chau"
+    ],
+    "summary_voice": "Chất liệu và kích thước chậu ảnh hưởng trực tiếp tới tốc độ khô đất và sức khỏe rễ cây. Chậu đất nung thoát ẩm nhanh nên rất hợp sen đá, lan và người hay tưới nhiều; chậu nhựa và gốm tráng men giữ ẩm lâu hơn. Luôn chọn chậu có lỗ thoát nước rộng, lót lưới và đá nhẹ 2 đến 3 cm dưới đáy trước khi đổ giá thể. Bảng so sánh 4 loại chậu đã hiện trên màn hình.",
+    "content": "Nếu bác thích chậu gốm trang trí không có lỗ thoát nước dưới đáy, cách an toàn nhất là trồng cây trong chậu nhựa có lỗ rồi đặt lồng vào trong chậu gốm (gọi là 'chậu kép') để dễ nhấc ra tưới và đổ nước thừa. Mỗi lần nâng cấp kích thước chậu chỉ chọn đường kính lớn hơn chậu cũ khoảng 2–5 cm để đất không bị ứ ẩm quanh rễ.",
+    "source_ref": "Tài liệu Vật tư & Giá thể Làm vườn Đô thị — Chương 3: Chọn Chậu & Thoát nước",
+    "table_data": {
+      "headers": [
+        "Loại chậu trồng",
+        "Độ thoáng & Giữ ẩm",
+        "Ưu / Nhược điểm chính",
+        "Nhóm cây phù hợp nhất"
+      ],
+      "rows": [
+        [
+          "Chậu đất nung (mộc)",
+          "Rất thoáng khí, khô nhanh",
+          "Chống úng cực tốt; nặng & nhanh bay hơi",
+          "Sen đá, Xương rồng, Lan, Sứ Thái"
+        ],
+        [
+          "Chậu nhựa trồng cây",
+          "Giữ ẩm tốt, kín hơi hơn",
+          "Nhẹ, rẻ, dễ di chuyển; dễ nóng dưới nắng gắt",
+          "Hoa ban công treo, cây giống, nội thất"
+        ],
+        [
+          "Chậu gốm / sứ tráng men",
+          "Giữ ẩm lâu, thẩm mỹ cao",
+          "Đẹp sang trọng; dễ úng nếu thiếu lỗ thoát",
+          "Trầu bà, Kim tiền, chậu lồng kép"
+        ],
+        [
+          "Chậu xi măng / đá mài",
+          "Thoáng vừa, nặng bền vững",
+          "Chắc chắn ngoài trời gió lớn; nặng khó bê",
+          "Bonsai, Mai vàng, Lộc Vừng, Tùng"
+        ]
+      ]
+    }
+  }
+]

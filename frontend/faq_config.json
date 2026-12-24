@@ -1,0 +1,137 @@
+[
+  {
+    "id": "faq-01",
+    "button_label": "Lịch tưới nước",
+    "question": "Nên tưới nước cho cây cảnh bao lâu một lần?",
+    "keywords": [
+      "tưới nước", "tuoi nuoc", "lịch tưới", "lich tuoi", "bao lâu tưới",
+      "bao lau tuoi", "tưới cây", "tuoi cay", "khô đất", "kho dat"
+    ],
+    "video_src": "assets/faq_01.mp4",
+    "voice_transcript": "Bạn chỉ nên tưới khi mặt đất se khô sâu khoảng 2–3 cm, tốt nhất vào sáng sớm 6h–8h. Cây nội thất thường tưới 1–2 lần/tuần, sen đá 7–14 ngày/lần, còn cây hoa ngoài trời tưới mỗi ngày.",
+    "detail_card": {
+      "id": "cc-01",
+      "title": "Lịch tưới nước chuẩn theo từng nhóm cây cảnh",
+      "summary": "Chỉ tưới khi đất mặt khô sâu 2–3 cm; đổ bỏ nước thừa trong đĩa hứng sau 15 phút để tránh úng rễ.",
+      "content": "Thời điểm tưới lý tưởng là sáng sớm (6h–8h) để lá kịp ráo trước khi nắng gắt hoặc đêm lạnh. Khi tưới, tưới đều quanh gốc đến khi nước chảy nhẹ ra lỗ thoát nước dưới đáy chậu rồi ngưng.",
+      "source_ref": "Cẩm nang Kỹ thuật Cây cảnh Đô thị — Chương 2: Quản lý Nước & Độ ẩm (Lớp 0 FAQ)",
+      "table_data": {
+        "headers": ["Nhóm cây cảnh", "Tần suất tưới", "Lượng nước / Chậu", "Thời điểm"],
+        "rows": [
+          ["Cây nội thất lá xanh", "1–2 lần/tuần", "150–300 ml", "Sáng 6h–8h"],
+          ["Sen đá, xương rồng", "7–14 ngày/lần", "50–120 ml", "Sáng sớm / chiều mát"],
+          ["Cây hoa ngoài trời", "1 lần/ngày", "300–600 ml", "Sáng 6h–7h30"],
+          ["Bonsai & kiểng nhỏ", "1 lần/ngày", "Tưới đẫm bầu rễ", "Sáng & chiều mát"]
+        ]
+      }
+    }
+  },
+  {
+    "id": "faq-02",
+    "button_label": "Trị vàng lá, thối rễ",
+    "question": "Cây cảnh bị vàng lá, rụng lá hoặc thối rễ phải xử lý sao?",
+    "keywords": [
+      "vàng lá", "vang la", "rụng lá", "rung la", "thối rễ", "thoi re",
+      "úng nước", "ung nuoc", "héo rũ", "heo ru", "cứu cây", "cuu cay"
+    ],
+    "video_src": "assets/faq_02.mp4",
+    "voice_transcript": "Vàng lá kèm đất sũng nước thường do úng gây thối rễ, còn lá vàng giòn mép là thiếu nước hoặc nắng gắt. Hãy rút bầu kiểm tra, cắt bỏ rễ nhũn đen, ngâm nấm sinh học rồi thay giá thể thoát nước tốt.",
+    "detail_card": {
+      "id": "cc-02",
+      "title": "Chẩn đoán và xử lý cây bị vàng lá, thối rễ",
+      "summary": "Ngưng bón phân ngay khi cây vàng lá; ưu tiên kiểm tra độ ẩm bầu đất và sức khỏe bộ rễ.",
+      "content": "Nếu rễ bị đen hoặc có mùi hôi: cắt bỏ toàn bộ phần rễ thối bằng kéo sát khuẩn cồn 70°, ngâm gốc trong Trichoderma hoặc Physan 15 phút, để ráo 2–4 giờ rồi trồng lại trong giá thể mới tơi xốp và khô ráo hơn.",
+      "source_ref": "Giáo trình Sinh lý & Bệnh học Cây cảnh — Mục 4.1 (Lớp 0 FAQ)",
+      "table_data": {
+        "headers": ["Triệu chứng lá", "Nguyên nhân chính", "Xử lý ngay", "Phục hồi"],
+        "rows": [
+          ["Vàng mềm, đất sũng nước", "Úng nước, thối rễ", "Cắt rễ hư, thay giá thể mới", "3–5 tuần"],
+          ["Vàng giòn, cháy mép", "Thiếu nước, nắng gắt", "Tưới thấm dần, chuyển nơi râm", "1–2 tuần"],
+          ["Lá non vàng, gân xanh", "Thiếu sắt (Fe) / lệch pH", "Bổ sung vi lượng Chelate sắt", "2–3 tuần"],
+          ["Rụng lá khi đổi chỗ", "Sốc sáng / gió điều hòa", "Cố định vị trí ổn định", "2–4 tuần"]
+        ]
+      }
+    }
+  },
+  {
+    "id": "faq-03",
+    "button_label": "Cách trộn giá thể",
+    "question": "Công thức phối trộn giá thể trồng cây cảnh tơi xốp là gì?",
+    "keywords": [
+      "giá thể", "gia the", "trộn đất", "tron dat", "đất trồng", "dat trong",
+      "thoát nước", "thoat nuoc", "xơ dừa", "xo dua", "trấu hun", "trau hun", "perlite"
+    ],
+    "video_src": "assets/faq_03.mp4",
+    "voice_transcript": "Giá thể chuẩn cần tơi xốp và thoát nước nhanh. Bạn có thể trộn 40% đất thịt sạch, 25% xơ dừa đã xả chát, 20% trấu hun và 15% phân trùn quế, kèm lớp đá nhẹ dưới đáy chậu.",
+    "detail_card": {
+      "id": "cc-03",
+      "title": "Công thức phối trộn giá thể tơi xốp, thoát nước tốt",
+      "summary": "Luôn xả sạch chất chát (tanin) trong mụn xơ dừa và lót đá nhẹ 2–3 cm ở đáy chậu.",
+      "content": "Đất vườn nguyên chất dễ bị nén chặt sau vài tháng tưới nước khiến rễ thiếu oxy. Việc phối thêm trấu hun, xơ dừa xử lý và đá perlite/pumice giúp bộ rễ thông thoáng, phát triển khỏe mạnh và hạn chế nấm bệnh.",
+      "source_ref": "Tài liệu Vật tư & Giá thể Làm vườn Đô thị — Chương 1 (Lớp 0 FAQ)",
+      "table_data": {
+        "headers": ["Nhóm cây", "Tỷ lệ phối trộn theo thể tích", "pH chuẩn", "Thay đất"],
+        "rows": [
+          ["Cây cảnh lá & nội thất", "40% đất thịt + 25% xơ dừa + 20% trấu hun + 15% trùn quế", "5.8–6.5", "12–18 tháng"],
+          ["Sen đá & xương rồng", "50% pumice/perlite + 20% Akadama + 20% mùn + 10% trùn quế", "6.0–6.8", "12–24 tháng"],
+          ["Cây hoa chậu", "35% đất + 25% xơ dừa + 20% trấu hun + 15% hữu cơ + 5% perlite", "6.0–6.5", "6–12 tháng"],
+          ["Hoa lan trồng chậu", "70% vỏ thông + 20% dớn/than củi + 10% perlite hạt lớn", "5.5–6.2", "18–24 tháng"]
+        ]
+      }
+    }
+  },
+  {
+    "id": "faq-04",
+    "button_label": "Bón phân & kích hoa",
+    "question": "Bón phân NPK và phân hữu cơ cho cây cảnh như thế nào để không cháy rễ?",
+    "keywords": [
+      "bón phân", "bon phan", "phân bón", "phan bon", "npk", "kích hoa",
+      "kich hoa", "ra hoa", "phân hữu cơ", "phan huu co", "cháy phân", "chay phan"
+    ],
+    "video_src": "assets/faq_04.mp4",
+    "voice_transcript": "Hãy áp dụng nguyên tắc bón ít nhưng đều, pha loãng bằng một nửa liều trên bao bì sau khi đã tưới ẩm đất. Nuôi lá ưu tiên đạm cao, còn kích hoa chuyển sang phân giàu lân và kali.",
+    "detail_card": {
+      "id": "cc-04",
+      "title": "Chế độ bón phân NPK, hữu cơ và kích hoa an toàn",
+      "summary": "Không bón phân khi cây đang héo, mới thay chậu hoặc giữa trưa nắng gắt.",
+      "content": "Bón quá liều gây cháy rễ và khô cháy đầu lá. Với cây cảnh nội thất ít nắng, giảm 50% lượng phân so với cây ngoài trời; xen kẽ phân hữu cơ hoai mục giúp đất bền màu và giàu vi sinh có lợi.",
+      "source_ref": "Sổ tay Dinh dưỡng Cây cảnh & Hoa kiểng — Mục 3.2 (Lớp 0 FAQ)",
+      "table_data": {
+        "headers": ["Giai đoạn", "Phân bón ưu tiên", "Tần suất", "Lưu ý"],
+        "rows": [
+          ["Mới trồng / thay chậu", "Vitamin B1 / rong biển loãng", "10–14 ngày/lần", "Ngưng NPK đặc 3–4 tuần"],
+          ["Nuôi thân, ra lá", "NPK 30-10-10 / 20-20-20", "2–3 tuần/lần", "Pha loãng 0.5–1 g/lít"],
+          ["Kích mầm hoa / nụ", "NPK 10-30-20 / 6-30-30", "10–14 ngày/lần", "Tăng sáng dịu, giảm nước"],
+          ["Dưỡng hoa bền màu", "Hữu cơ vi sinh + 15-5-30", "2 tuần/lần", "Ngưng phun khi hoa nở rộ"]
+        ]
+      }
+    }
+  },
+  {
+    "id": "faq-05",
+    "button_label": "Diệt rệp sáp, sâu bệnh",
+    "question": "Cách diệt rệp sáp, nhện đỏ và bọ trĩ an toàn cho cây cảnh tại nhà?",
+    "keywords": [
+      "rệp sáp", "rep sap", "nhện đỏ", "nhen do", "bọ trĩ", "bo tri",
+      "sâu bệnh", "sau benh", "nấm phấn", "nam phan", "dầu neem", "dau neem"
+    ],
+    "video_src": "assets/faq_05.mp4",
+    "voice_transcript": "Với rệp sáp, nhện đỏ và bọ trĩ, bạn nên ưu tiên cách an toàn như chấm cồn 70 độ trực tiếp hoặc phun dầu neem pha loãng vào chiều tắt nắng. Lặp lại 2–3 đợt cách nhau 5 ngày để trị dứt trứng sâu.",
+    "detail_card": {
+      "id": "cc-05",
+      "title": "Phòng trừ sâu bệnh phổ biến bằng biện pháp sinh học an toàn",
+      "summary": "Luôn kiểm tra mặt dưới lá, cách ly chậu bệnh và phun chế phẩm vào chiều mát sau 17h30.",
+      "content": "Công thức pha dầu neem tại nhà: 2–5 ml dầu neem + 1 ml nước rửa chén sinh học pha với 1 lít nước ấm, lắc đều rồi phun kỹ cả hai mặt lá. Thử trước trên 1–2 lá để đảm bảo cây không bị nhạy cảm.",
+      "source_ref": "Hướng dẫn Bảo vệ Thực vật Sinh học Đô thị — Chương 5 (Lớp 0 FAQ)",
+      "table_data": {
+        "headers": ["Sâu bệnh", "Dấu hiệu nhận biết", "Cách trị an toàn", "Chu kỳ lặp"],
+        "rows": [
+          ["Rệp sáp", "Đốm bông trắng ở kẽ lá, có kiến", "Chấm cồn 70° + phun dầu neem", "5–7 ngày (3 lần)"],
+          ["Nhện đỏ", "Chấm vàng li ti, mạng tơ mảnh", "Xịt nước mặt dưới + dầu neem", "3–5 ngày (3 lần)"],
+          ["Bọ trĩ", "Lá non xoăn, nụ biến dạng", "Tỉa ngọn bệnh + xịt thảo mộc", "4–5 ngày (2–3 lần)"],
+          ["Nấm phấn trắng", "Bột trắng trên bề mặt lá", "Cắt lá bệnh, Nano bạc / thoáng gió", "7 ngày (2–3 lần)"]
+        ]
+      }
+    }
+  }
+]

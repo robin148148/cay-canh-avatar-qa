@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chuyên Gia Cây Cảnh AI — Giao Diện Điện Thoại</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Khung điện thoại mặc định (căn giữa gọn đẹp trên PC, tràn full trên điện thoại thật) -->
+  <div class="app-shell">
+    <!-- Thanh tiêu đề gọn, tương phản cao -->
+    <header class="app-header">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">🌿</div>
+        <div>
+          <h1 class="brand-title">Chuyên Gia Cây Cảnh AI</h1>
+          <p class="brand-subtitle">Hoa lá · Cây kiểng · Bonsai · Hoa lan</p>
+        </div>
+      </div>
+
+      <div class="status-group" role="status" aria-live="polite">
+        <span id="backendBadge" class="badge badge-checking">Đang kiểm tra…</span>
+        <span id="modeBadge" class="badge badge-layer0">Lớp 0 · FAQ 0đ</span>
+      </div>
+    </header>
+
+    <!-- Bố cục dọc điện thoại mặc định: 1/3 trên là Avatar | 2/3 dưới là nội dung & nút FAQ -->
+    <main class="main-layout">
+      <!-- 1/3 PHÍA TRÊN: KHUNG AVATAR 2 LỚP + NÚT KẾT NỐI -->
+      <section class="avatar-panel" aria-label="Khu vực hình ảnh chuyên gia AI">
+        <div class="avatar-frame-wrap">
+          <div id="avatarStage" class="avatar-stage">
+            <!-- Lớp 1 (z-index: 1): luôn phát idle_loop.mp4 hoặc faq_XX.mp4 (0 đồng) -->
+            <video
+              id="baseVideo"
+              class="avatar-video avatar-video-base"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="auto"
+              aria-label="Video nền chuyên gia cây cảnh"
+            ></video>
+
+            <!-- Lớp 2 (z-index: 2): luồng WebRTC từ Simli (muted để trình duyệt không bao giờ chặn hình; âm thanh phát qua #remoteAudio) -->
+            <video
+              id="webrtcVideo"
+              class="avatar-video avatar-video-webrtc"
+              autoplay
+              muted
+              playsinline
+              aria-label="Luồng video trực tiếp Avatar Lip-Sync"
+            ></video>
+
+            <!-- Lớp 3 (z-index: 3): Phủ dự phòng AUDIO_ONLY khi Simli hết hạn mức -->
+            <div id="audioOnlyOverlay" class="audio-only-overlay hidden" aria-live="polite">
+              <div class="soundwave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <p class="audio-only-title">Chế độ Giọng nói (Audio Only)</p>
+              <p class="audio-only-desc">Avatar video đang tạm nghỉ, chuyên gia vẫn trả lời trực tiếp.</p>
+            </div>
+
+            <!-- Bộ đếm ngược Idle Timeout 25 giây -->
+            <div id="idleTimerPill" class="idle-timer-pill hidden" aria-live="polite">
+              Tự ngắt sau <strong id="idleSeconds">25</strong>s
+            </div>
+
+            <!-- Lớp phủ nhắc chạm để hỏi tiếp khi hết 25s im lặng -->
+            <div id="timeoutOverlay" class="timeout-overlay hidden">
+              <p class="timeout-msg">Đã tự ngắt sau 25s im lặng để tiết kiệm chi phí.</p>
+              <button id="resumeBtn" type="button" class="btn btn-accent btn-lg">
+                Chạm để hỏi tiếp
+              </button>
+            </div>
+          </div>
+
+          <audio id="remoteAudio" autoplay></audio>
+        </div>
+
+        <div class="controls-area">
+          <!-- Hộp phụ đề trực tiếp lời Avatar vừa nói -->
+          <div id="liveCaption" class="live-caption hidden" aria-live="polite"></div>
+
+          <p id="statusText" class="status-text">
+            Sẵn sàng. Bấm câu hỏi nhanh (0đ) hoặc kết nối Avatar AI (dùng được cả khi không có Micro).
+          </p>
+
+          <div class="primary-actions">
+            <button id="connectBtn" type="button" class="btn btn-primary btn-lg">
+              🤖 Kết nối Avatar AI
+            </button>
+            <button id="unlockAudioBtn" type="button" class="btn btn-accent btn-lg hidden">
+              🔊 Bật tiếng Avatar
+            </button>
+            <button id="micToggleBtn" type="button" class="btn btn-secondary hidden">
+              🔇 Tắt mic
+            </button>
+            <button id="disconnectBtn" type="button" class="btn btn-danger hidden">
+              ⏹ Ngắt kết nối
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2/3 PHÍA DƯỚI: Ô HỎI GÕ CHỮ + 5 FAQ LỚP 0 + THẺ CHI TIẾT + LỊCH SỬ -->
+      <section class="content-panel" aria-label="Nội dung tư vấn và bảng số liệu">
+        <!-- Ô nhập câu hỏi: chặn FAQ 0đ khi chờ | gửi thẳng USER_TEXT cho Avatar AI khi đã kết nối -->
+        <form id="quickAskForm" class="quick-ask-card" autocomplete="off">
+          <label id="quickAskLabel" for="quickQuestionInput" class="section-label">
+            Gõ câu hỏi (ưu tiên FAQ 0đ, hoặc gửi thẳng cho Avatar AI khi kết nối):
+          </label>
+          <div class="quick-ask-row">
+            <input
+              id="quickQuestionInput"
+              type="text"
+              class="text-input"
+              placeholder="Ví dụ: Cây bị vàng lá, cách tưới lan…"
+            />
+            <button id="voiceQuickBtn" type="button" class="btn btn-secondary btn-compact" title="Nói câu hỏi bằng tiếng Việt (nếu có Micro)">
+              🎤
+            </button>
+            <button id="sendAskBtn" type="submit" class="btn btn-primary btn-compact">
+              Gửi
+            </button>
+          </div>
+        </form>
+
+        <!-- Nhóm 5 nút câu hỏi FAQ Lớp 0 -->
+        <div class="faq-section">
+          <div class="section-head">
+            <h2 class="section-title">Câu hỏi nhanh (Lớp 0 · 0đ)</h2>
+          </div>
+          <div id="faqButtons" class="faq-grid" role="group" aria-label="Danh sách câu hỏi nhanh"></div>
+        </div>
+
+        <!-- Thẻ nội dung chi tiết & Bảng số liệu -->
+        <article id="detailCard" class="detail-card" aria-live="polite">
+          <div class="detail-card-head">
+            <span id="detailSourceBadge" class="chip chip-layer0">Hướng dẫn sẵn</span>
+            <h2 id="detailTitle" class="detail-title">
+              Chào bác đến với Trợ lý Chăm sóc Cây cảnh AI
+            </h2>
+          </div>
+
+          <p id="detailSummary" class="detail-summary">
+            Bấm 1 câu hỏi nhanh phía trên để xem hướng dẫn ngay (0 đồng), hoặc bấm
+            <strong>“Kết nối Avatar AI”</strong> rồi gõ câu hỏi (không cần Micro) hoặc nói trực tiếp trên điện thoại.
+          </p>
+
+          <p id="detailContent" class="detail-content">
+            Khi kết nối Avatar AI, chuyên gia sẽ trả lời ngắn gọn 2–3 câu bằng giọng nói kèm nhép môi, đồng thời gửi bảng số liệu và nguồn trích dẫn chi tiết lên khung này.
+          </p>
+
+          <div id="detailTableWrap" class="table-wrap hidden">
+            <table id="detailTable" class="data-table">
+              <thead id="detailTableHead"></thead>
+              <tbody id="detailTableBody"></tbody>
+            </table>
+          </div>
+
+          <footer id="detailSourceRef" class="detail-source hidden"></footer>
+        </article>
+
+        <!-- Lịch sử tra cứu & trích dẫn -->
+        <section class="history-section" aria-label="Lịch sử câu hỏi và trích dẫn">
+          <div class="section-head">
+            <h2 class="section-title">Lịch sử tư vấn</h2>
+            <button id="clearHistoryBtn" type="button" class="btn-link">Xóa</button>
+          </div>
+          <ul id="historyList" class="history-list">
+            <li class="history-empty">Chưa có câu hỏi nào. Hãy bấm một câu hỏi nhanh ở trên!</li>
+          </ul>
+        </section>
+
+        <!-- Hộp cấu hình rút gọn địa chỉ Backend (lưu localStorage, hỗ trợ ?backend=https://...) -->
+        <details class="config-card">
+          <summary class="config-summary">⚙️ Địa chỉ máy chủ Backend</summary>
+          <div class="config-body">
+            <p class="config-hint">
+              Mặc định trên máy tính là <code>http://127.0.0.1:8000</code>. Khi mở trên điện thoại hoặc hosting tĩnh, nhập URL Backend (HTTPS) rồi bấm Lưu.
+            </p>
+            <div class="quick-ask-row">
+              <input id="backendUrlInput" type="url" class="text-input" placeholder="http://127.0.0.1:8000" />
+              <button id="saveBackendBtn" type="button" class="btn btn-primary btn-compact">Lưu</button>
+            </div>
+          </div>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <!-- LiveKit Client SDK v2 qua CDN (không cần build npm) -->
+  <script src="https://cdn.jsdelivr.net/npm/livekit-client@2/dist/livekit-client.umd.min.js"></script>
+  <script>
+    if (typeof window.LivekitClient === "undefined") {
+      document.write('<script src="https://unpkg.com/livekit-client@2/dist/livekit-client.umd.min.js"><\/script>');
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

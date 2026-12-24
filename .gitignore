@@ -1,0 +1,15 @@
+# Bảo mật khóa API — TUYỆT ĐỐI không đẩy file .env lên GitHub/Drive công khai
+.env
+backend/.env
+*.local.json
+
+# Môi trường ảo Python & bộ nhớ đệm
+backend/venv/
+venv/
+__pycache__/
+*.py[cod]
+*.log
+
+# File hệ thống
+.DS_Store
+Thumbs.db
