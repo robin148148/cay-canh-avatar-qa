@@ -3,6 +3,7 @@
    Ưu tiên: tham số URL ?backend=... -> localStorage -> mặc định
    ============================================================ */
 const STORAGE_BACKEND_KEY = "caycanh_backend_url";
+const DEFAULT_BACKEND_URL = "https://token-server-production-55467af8.up.railway.app";
 
 function resolveBackendUrl() {
   const params = new URLSearchParams(window.location.search);
@@ -13,9 +14,18 @@ function resolveBackendUrl() {
   }
   try {
     const saved = (localStorage.getItem(STORAGE_BACKEND_KEY) || "").trim();
-    if (saved) return saved.replace(/\/+$/, "");
+    if (saved) {
+      // Nếu trang mở qua HTTPS (GitHub Pages / điện thoại) mà bộ nhớ cũ còn lưu http://127.0.0.1:8000,
+      // tự nâng cấp lên máy chủ Railway HTTPS để tránh lỗi mixed-content.
+      const isLocalSaved = /^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?/i.test(saved);
+      if (window.location.protocol === "https:" && isLocalSaved) {
+        localStorage.setItem(STORAGE_BACKEND_KEY, DEFAULT_BACKEND_URL);
+        return DEFAULT_BACKEND_URL;
+      }
+      return saved.replace(/\/+$/, "");
+    }
   } catch {}
-  return (window.APP_BACKEND_URL || "http://127.0.0.1:8000").replace(/\/+$/, "");
+  return (window.APP_BACKEND_URL || DEFAULT_BACKEND_URL).replace(/\/+$/, "");
 }
 
 const APP_CONFIG = {
