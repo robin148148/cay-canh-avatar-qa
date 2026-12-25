@@ -14,7 +14,7 @@
       "title": "Lịch tưới nước chuẩn theo từng nhóm cây cảnh",
       "summary": "Chỉ tưới khi đất mặt khô sâu 2–3 cm; đổ bỏ nước thừa trong đĩa hứng sau 15 phút để tránh úng rễ.",
       "content": "Thời điểm tưới lý tưởng là sáng sớm (6h–8h) để lá kịp ráo trước khi nắng gắt hoặc đêm lạnh. Khi tưới, tưới đều quanh gốc đến khi nước chảy nhẹ ra lỗ thoát nước dưới đáy chậu rồi ngưng.",
-      "source_ref": "Cẩm nang Kỹ thuật Cây cảnh Đô thị — Chương 2: Quản lý Nước & Độ ẩm (Lớp 0 FAQ)",
+      "source_ref": "Cẩm nang Kỹ thuật Cây cảnh Đô thị — Chương 2: Quản lý Nước & Độ ẩm",
       "table_data": {
         "headers": ["Nhóm cây cảnh", "Tần suất tưới", "Lượng nước / Chậu", "Thời điểm"],
         "rows": [
@@ -41,7 +41,7 @@
       "title": "Chẩn đoán và xử lý cây bị vàng lá, thối rễ",
       "summary": "Ngưng bón phân ngay khi cây vàng lá; ưu tiên kiểm tra độ ẩm bầu đất và sức khỏe bộ rễ.",
       "content": "Nếu rễ bị đen hoặc có mùi hôi: cắt bỏ toàn bộ phần rễ thối bằng kéo sát khuẩn cồn 70°, ngâm gốc trong Trichoderma hoặc Physan 15 phút, để ráo 2–4 giờ rồi trồng lại trong giá thể mới tơi xốp và khô ráo hơn.",
-      "source_ref": "Giáo trình Sinh lý & Bệnh học Cây cảnh — Mục 4.1 (Lớp 0 FAQ)",
+      "source_ref": "Giáo trình Sinh lý & Bệnh học Cây cảnh — Mục 4.1",
       "table_data": {
         "headers": ["Triệu chứng lá", "Nguyên nhân chính", "Xử lý ngay", "Phục hồi"],
         "rows": [
@@ -68,7 +68,7 @@
       "title": "Công thức phối trộn giá thể tơi xốp, thoát nước tốt",
       "summary": "Luôn xả sạch chất chát (tanin) trong mụn xơ dừa và lót đá nhẹ 2–3 cm ở đáy chậu.",
       "content": "Đất vườn nguyên chất dễ bị nén chặt sau vài tháng tưới nước khiến rễ thiếu oxy. Việc phối thêm trấu hun, xơ dừa xử lý và đá perlite/pumice giúp bộ rễ thông thoáng, phát triển khỏe mạnh và hạn chế nấm bệnh.",
-      "source_ref": "Tài liệu Vật tư & Giá thể Làm vườn Đô thị — Chương 1 (Lớp 0 FAQ)",
+      "source_ref": "Tài liệu Vật tư & Giá thể Làm vườn Đô thị — Chương 1",
       "table_data": {
         "headers": ["Nhóm cây", "Tỷ lệ phối trộn theo thể tích", "pH chuẩn", "Thay đất"],
         "rows": [
@@ -95,7 +95,7 @@
       "title": "Chế độ bón phân NPK, hữu cơ và kích hoa an toàn",
       "summary": "Không bón phân khi cây đang héo, mới thay chậu hoặc giữa trưa nắng gắt.",
       "content": "Bón quá liều gây cháy rễ và khô cháy đầu lá. Với cây cảnh nội thất ít nắng, giảm 50% lượng phân so với cây ngoài trời; xen kẽ phân hữu cơ hoai mục giúp đất bền màu và giàu vi sinh có lợi.",
-      "source_ref": "Sổ tay Dinh dưỡng Cây cảnh & Hoa kiểng — Mục 3.2 (Lớp 0 FAQ)",
+      "source_ref": "Sổ tay Dinh dưỡng Cây cảnh & Hoa kiểng — Mục 3.2",
       "table_data": {
         "headers": ["Giai đoạn", "Phân bón ưu tiên", "Tần suất", "Lưu ý"],
         "rows": [
@@ -122,7 +122,7 @@
       "title": "Phòng trừ sâu bệnh phổ biến bằng biện pháp sinh học an toàn",
       "summary": "Luôn kiểm tra mặt dưới lá, cách ly chậu bệnh và phun chế phẩm vào chiều mát sau 17h30.",
       "content": "Công thức pha dầu neem tại nhà: 2–5 ml dầu neem + 1 ml nước rửa chén sinh học pha với 1 lít nước ấm, lắc đều rồi phun kỹ cả hai mặt lá. Thử trước trên 1–2 lá để đảm bảo cây không bị nhạy cảm.",
-      "source_ref": "Hướng dẫn Bảo vệ Thực vật Sinh học Đô thị — Chương 5 (Lớp 0 FAQ)",
+      "source_ref": "Hướng dẫn Bảo vệ Thực vật Sinh học Đô thị — Chương 5",
       "table_data": {
         "headers": ["Sâu bệnh", "Dấu hiệu nhận biết", "Cách trị an toàn", "Chu kỳ lặp"],
         "rows": [
