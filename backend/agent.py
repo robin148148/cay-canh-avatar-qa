@@ -294,14 +294,25 @@ async def entrypoint(ctx: JobContext) -> None:
     mode_note = "kèm video Avatar Lip-Sync" if avatar_started else "ở chế độ giọng nói"
     logger.info("Phiên hỏi–đáp đã sẵn sàng %s.", mode_note)
 
-    # Chờ 2 giây để trình duyệt kịp subscribe & giải mã khung hình đầu tiên của Simli
-    await asyncio.sleep(2.0)
+    # Chờ thông minh tối đa 0.6s (kết thúc ngay khi track video của Simli đã publish)
+    if avatar_started:
+        for _ in range(6):
+            has_avatar_video = any(
+                p.identity == "simli-avatar-agent" and len(p.track_publications) > 0
+                for p in ctx.room.remote_participants.values()
+            )
+            if has_avatar_video:
+                await asyncio.sleep(0.2)
+                break
+            await asyncio.sleep(0.1)
+    else:
+        await asyncio.sleep(0.3)
 
-    # Lời chào ngắn gọn đầu phiên (1–2 câu)
+    # Lời chào mở đầu ngắn gọn 1 câu để Gemini sinh âm thanh đầu tiên cực nhanh
     await session.generate_reply(
         instructions=(
-            "Chào người dùng thật ấm áp bằng tiếng Việt trong tối đa 1–2 câu ngắn gọn, "
-            "giới thiệu mình là chuyên gia chăm sóc cây cảnh AI và mời hỏi câu hỏi đầu tiên."
+            "Nói đúng 1 câu chào ngắn gọn, ấm áp bằng tiếng Việt (khoảng 10–12 từ): "
+            "\"Chào bác, chuyên gia cây cảnh đây ạ! Bác cần hỏi về cây nào?\""
         )
     )
 

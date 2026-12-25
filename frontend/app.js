@@ -30,6 +30,7 @@ const APP_CONFIG = {
   BACKEND_URL: resolveBackendUrl(),
   IDLE_TIMEOUT_SECONDS: 25,
   IDLE_WARN_SECONDS: 10,
+  PREFETCH_MAX_AGE_MS: 10 * 60 * 1000, // Vé chờ làm nóng có hạn dùng 10 phút (dưới TTL 15p)
   IDLE_VIDEO_SRC: "assets/idle_loop.mp4",
   FAQ_CONFIG_URL: "faq_config.json",
 };
@@ -45,6 +46,7 @@ function resolveMediaSrc(relativeSrc) {
 // PHẦN TỬ GIAO DIỆN
 // ============================================================
 const el = {
+  avatarStage: document.getElementById("avatarStage"),
   baseVideo: document.getElementById("baseVideo"),
   webrtcVideo: document.getElementById("webrtcVideo"),
   remoteAudio: document.getElementById("remoteAudio"),
@@ -80,9 +82,12 @@ const state = {
   faqs: [],
   history: [],
   room: null,
+  prefetched: null, // { token, url, room, fetchedAt }
+  isPrewarming: false,
   isConnected: false,
   isMicEnabled: false,
   hasMicDevice: false,
+  micChecked: false,
   isAudioOnly: false,
   idleRemaining: APP_CONFIG.IDLE_TIMEOUT_SECONDS,
   idleIntervalId: null,
@@ -384,7 +389,8 @@ function stopIdleTimer() {
 }
 
 // ============================================================
-// KIỂM TRA KẾT NỐI ÂM THẦM (KHÔNG HIỂN THỊ CHỮ KỸ THUẬT)
+// KIỂM TRA KẾT NỐI & LÀM NÓNG ĐƯỜNG TRUYỀN MIỄN PHÍ (0 ĐỒNG)
+// Chỉ lấy sẵn vé + prepareConnection (DNS/TLS), KHÔNG tạo phòng / KHÔNG gọi Simli
 // ============================================================
 async function checkBackendHealth() {
   try {
@@ -407,6 +413,43 @@ async function detectMicrophone() {
   }
 }
 
+async function prewarmConnection() {
+  if (state.isConnected || state.isPrewarming) return;
+  if (typeof window.LivekitClient === "undefined") return;
+  if (state.prefetched && Date.now() - state.prefetched.fetchedAt < APP_CONFIG.PREFETCH_MAX_AGE_MS) {
+    return;
+  }
+  state.isPrewarming = true;
+  try {
+    const [tokenResp, hasMic] = await Promise.all([
+      fetch(`${APP_CONFIG.BACKEND_URL}/api/token`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ participant_name: "Người yêu cây" }),
+      }),
+      state.micChecked ? Promise.resolve(state.hasMicDevice) : detectMicrophone(),
+    ]);
+    state.hasMicDevice = Boolean(hasMic);
+    state.micChecked = true;
+    if (!tokenResp.ok) return;
+    state.backendReady = true;
+    const { token, url } = await tokenResp.json();
+    const warmRoom = new window.LivekitClient.Room({
+      adaptiveStream: true,
+      dynacast: true,
+    });
+    // Làm nóng DNS/TLS/signaling WebRTC (không vào phòng -> tốn 0 đồng)
+    if (typeof warmRoom.prepareConnection === "function") {
+      warmRoom.prepareConnection(url, token).catch(() => {});
+    }
+    state.prefetched = { token, url, room: warmRoom, fetchedAt: Date.now() };
+  } catch {
+    // Im lặng bỏ qua nếu mạng tạm chập chờn
+  } finally {
+    state.isPrewarming = false;
+  }
+}
+
 // ============================================================
 // TRÒ CHUYỆN TRỰC TIẾP VỚI CHUYÊN GIA
 // ============================================================
@@ -423,25 +466,38 @@ async function connectLiveSession(initialTextToSend = "") {
   el.liveCaption.textContent = "";
   el.unlockAudioBtn.classList.add("hidden");
   el.connectBtn.disabled = true;
+  el.connectBtn.textContent = "⏳ Đang nối máy…";
+  el.avatarStage.classList.add("is-connecting");
   setStatus("Đang kết nối với chuyên gia…");
 
   try {
-    const tokenResp = await fetch(`${APP_CONFIG.BACKEND_URL}/api/token`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ participant_name: "Người yêu cây" }),
-    });
+    let token, url, room;
+    const cached = state.prefetched;
+    state.prefetched = null;
 
-    if (!tokenResp.ok) {
-      throw new Error("Chuyên gia đang bận, bác vui lòng thử lại sau nhé.");
+    if (cached && Date.now() - cached.fetchedAt < APP_CONFIG.PREFETCH_MAX_AGE_MS) {
+      token = cached.token;
+      url = cached.url;
+      room = cached.room;
+    } else {
+      const tokenResp = await fetch(`${APP_CONFIG.BACKEND_URL}/api/token`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ participant_name: "Người yêu cây" }),
+      });
+
+      if (!tokenResp.ok) {
+        throw new Error("Chuyên gia đang bận, bác vui lòng thử lại sau nhé.");
+      }
+
+      const minted = await tokenResp.json();
+      token = minted.token;
+      url = minted.url;
+      room = new window.LivekitClient.Room({
+        adaptiveStream: true,
+        dynacast: true,
+      });
     }
-
-    const { token, url } = await tokenResp.json();
-
-    const room = new window.LivekitClient.Room({
-      adaptiveStream: true,
-      dynacast: true,
-    });
     state.room = room;
 
     room.on(window.LivekitClient.RoomEvent.TrackSubscribed, (track) => {
@@ -513,7 +569,10 @@ async function connectLiveSession(initialTextToSend = "") {
     }
 
     let micReady = false;
-    state.hasMicDevice = await detectMicrophone();
+    if (!state.micChecked) {
+      state.hasMicDevice = await detectMicrophone();
+      state.micChecked = true;
+    }
     if (state.hasMicDevice) {
       try {
         await room.localParticipant.setMicrophoneEnabled(true);
@@ -521,6 +580,7 @@ async function connectLiveSession(initialTextToSend = "") {
       } catch {}
     }
     state.isMicEnabled = micReady;
+    el.avatarStage.classList.remove("is-connecting");
 
     el.connectBtn.classList.add("hidden");
     el.disconnectBtn.classList.remove("hidden");
@@ -621,10 +681,14 @@ function cleanupAfterDisconnect(dueToIdleTimeout) {
 
   el.connectBtn.classList.remove("hidden");
   el.connectBtn.disabled = false;
+  el.connectBtn.textContent = "🎙️ Trò chuyện với chuyên gia";
+  el.avatarStage.classList.remove("is-connecting");
   el.micToggleBtn.classList.add("hidden");
   el.disconnectBtn.classList.add("hidden");
 
   playIdleLoop();
+  // Làm nóng lại vé mới cho lượt hỏi tiếp theo (0 đồng)
+  window.setTimeout(() => prewarmConnection(), 800);
 
   if (dueToIdleTimeout) {
     el.timeoutOverlay.classList.remove("hidden");
@@ -761,5 +825,7 @@ el.clearHistoryBtn.addEventListener("click", () => {
 
 (async function init() {
   playIdleLoop();
-  await Promise.all([loadFaqConfig(), checkBackendHealth()]);
+  await loadFaqConfig();
+  await prewarmConnection();
+  if (!state.backendReady) await checkBackendHealth();
 })();
