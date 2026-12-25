@@ -27,7 +27,7 @@ COPY requirements.txt .
 RUN pip install --upgrade pip && pip install -r requirements.txt
 
 # Sao chép toàn bộ mã nguồn backend và dữ liệu mẫu
-COPY token_server.py agent.py rag_service.py ./
+COPY token_server.py agent.py rag_service.py phuyen_rag.py ./
 COPY data ./data
 
 EXPOSE 8000

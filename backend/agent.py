@@ -45,6 +45,7 @@ from livekit.agents import (
 from livekit.plugins import google, simli
 
 from rag_service import PlantRAGService
+from phuyen_rag import PhuYenRAGService
 
 # Nạp biến môi trường từ backend/.env (nếu có)
 ENV_PATH = Path(__file__).resolve().parent / ".env"
@@ -72,6 +73,22 @@ Quy tắc quan trọng nhất (Tách luồng Lời nói & Dữ liệu trực qua
 2. Sau khi nhận kết quả từ công cụ, CHỈ ĐỌC MIỆNG tối đa 2 đến 3 câu cốt lõi (khoảng 10–15 giây).
    Tuyệt đối không đọc dài dòng cả bảng số liệu, không đọc ký tự markdown, không đọc gạch đầu dòng.
 3. Nhắc nhẹ một câu ngắn rằng bảng số liệu chi tiết và nguồn trích dẫn đã hiển thị trên màn hình.
+4. Nếu người dùng ngắt lời giữa chừng, dừng ngay và lắng nghe câu hỏi mới một cách tự nhiên.
+""".strip()
+
+PHUYEN_SYSTEM_INSTRUCTIONS = """
+Bạn là hướng dẫn viên du lịch bản địa Phú Yên thân thiện, hiểu biết sâu về địa điểm tham quan, quán hải sản,
+đặc sản xứ Nẫu, quán cà phê đẹp, khách sạn/resort, thời tiết và lịch trình di chuyển.
+Phong cách giao tiếp:
+- Xưng "em", gọi người dùng là "bác" hoặc "anh chị" một cách ấm áp, dễ nghe, tôn trọng.
+- Luôn nói tiếng Việt tự nhiên, rõ ràng, súc tích.
+
+Quy tắc quan trọng nhất (Tách luồng Lời nói & Bản đồ trực quan):
+1. Khi người dùng hỏi bất kỳ câu nào về địa điểm, ăn gì, hải sản, cà phê, khách sạn, resort, lịch trình,
+   thời tiết hay đường đi tại Phú Yên, HÃY LUÔN GỌI công cụ `tra_cuu_du_lich_phu_yen` trước khi trả lời.
+2. Sau khi nhận kết quả từ công cụ, CHỈ ĐỌC MIỆNG tối đa 2 đến 3 câu cốt lõi (khoảng 10–14 giây).
+   Tuyệt đối không đọc dài dòng cả bảng, không đọc ký tự markdown, không đọc đường dẫn web hay tọa độ.
+3. Nhắc nhẹ một câu ngắn rằng các địa điểm kèm nút xem bản đồ và chỉ đường đã hiển thị ngay trên màn hình.
 4. Nếu người dùng ngắt lời giữa chừng, dừng ngay và lắng nghe câu hỏi mới một cách tự nhiên.
 """.strip()
 
@@ -163,16 +180,93 @@ class CayCanhAgent(Agent):
         )
 
 
+class PhuYenTourAgent(Agent):
+    """Agent hướng dẫn viên du lịch Phú Yên tra cứu 360 địa điểm & cẩm nang."""
+
+    def __init__(self, room: rtc.Room, rag_service: PhuYenRAGService) -> None:
+        super().__init__(instructions=PHUYEN_SYSTEM_INSTRUCTIONS)
+        self._room = room
+        self._rag = rag_service
+
+    @function_tool
+    async def tra_cuu_du_lich_phu_yen(self, context: RunContext, cau_hoi: str) -> str:
+        """Tra cứu 360 địa điểm thực tế & cẩm nang du lịch Phú Yên (ăn uống, hải sản, cà phê, khách sạn, tham quan, lịch trình, thời tiết).
+
+        Args:
+            cau_hoi: Câu hỏi hoặc từ khóa du lịch Phú Yên từ người dùng.
+        """
+        logger.info("Đang tra cứu du lịch Phú Yên: %s", cau_hoi)
+        result = await self._rag.search(cau_hoi, top_k=4)
+
+        top_match = result.get("top_match")
+        if top_match:
+            detail_payload = {
+                "type": "DETAIL_CARD",
+                "data": {
+                    "id": top_match.get("id"),
+                    "query": cau_hoi,
+                    "title": top_match.get("title"),
+                    "summary": top_match.get("summary"),
+                    "content": top_match.get("content"),
+                    "source_ref": top_match.get("source_ref"),
+                    "table_data": top_match.get("table_data"),
+                    "places": top_match.get("places", []),
+                    "related": result.get("related", []),
+                    "rag_mode": result.get("mode", "phuyen-local"),
+                },
+            }
+            await _publish_json(self._room, detail_payload)
+            logger.info(
+                "Đã gửi DETAIL_CARD Phú Yên (%s, %d địa điểm) về Frontend.",
+                top_match.get("id"),
+                len(top_match.get("places", [])),
+            )
+        else:
+            await _publish_json(
+                self._room,
+                {
+                    "type": "DETAIL_CARD",
+                    "data": {
+                        "id": "phuyen-not-found",
+                        "query": cau_hoi,
+                        "title": "Chưa tìm thấy địa điểm khớp hoàn toàn",
+                        "summary": result.get("voice_summary", ""),
+                        "content": (
+                            "Bác thử nêu rõ tên khu vực (Tuy Hòa, Tuy An, Sông Cầu, Đông Hòa...) "
+                            "hoặc loại hình (hải sản, cà phê, resort, tham quan) nhé."
+                        ),
+                        "source_ref": "Phú Yên Atlas",
+                        "table_data": None,
+                        "places": [],
+                        "related": [],
+                        "rag_mode": "phuyen-local",
+                    },
+                },
+            )
+
+        voice_summary = str(result.get("voice_summary", "")).strip()
+        return (
+            f"Tóm tắt cốt lõi (hãy đọc tự nhiên tối đa 2-3 câu ngắn, không đọc cả bảng): {voice_summary}"
+        )
+
+
 # Khởi tạo AgentServer theo chuẩn mới của livekit-agents
 server = AgentServer()
 rag_service = PlantRAGService()
+phuyen_rag_service = PhuYenRAGService()
 
 
 @server.rtc_session()
 async def entrypoint(ctx: JobContext) -> None:
     """Hàm khởi chạy mỗi khi có người dùng tham gia phòng LiveKit."""
     await ctx.connect()
-    logger.info("Agent đã kết nối vào phòng: %s", ctx.room.name)
+    room_name = (ctx.room.name or "").strip()
+    is_phuyen = room_name.lower().startswith("phuyen-")
+    logger.info(
+        "Agent đã kết nối vào phòng: %s (ngữ cảnh=%s)",
+        room_name,
+        "dulich-phuyen" if is_phuyen else "cay-canh",
+    )
 
     # Đọc khóa Gemini linh hoạt (ưu tiên GEMINI_API_KEY, tương thích GOOGLE_API_KEY)
     gemini_api_key = (
@@ -184,10 +278,12 @@ async def entrypoint(ctx: JobContext) -> None:
     gemini_model = os.getenv("GEMINI_LIVE_MODEL", "").strip()
     gemini_voice = os.getenv("GEMINI_VOICE", "Aoede").strip() or "Aoede"
 
+    active_instructions = PHUYEN_SYSTEM_INSTRUCTIONS if is_phuyen else SYSTEM_INSTRUCTIONS
+
     # Khởi tạo Gemini Live API qua plugin google.realtime
     rt_kwargs: dict[str, Any] = {
         "voice": gemini_voice,
-        "instructions": SYSTEM_INSTRUCTIONS,
+        "instructions": active_instructions,
         "temperature": 0.6,
     }
     if gemini_api_key:
@@ -247,8 +343,12 @@ async def entrypoint(ctx: JobContext) -> None:
             },
         )
 
-    # Bắt đầu phiên hội thoại giọng nói chính
-    agent = CayCanhAgent(room=ctx.room, rag_service=rag_service)
+    # Bắt đầu phiên hội thoại giọng nói chính theo đúng ngữ cảnh phòng
+    agent: Agent = (
+        PhuYenTourAgent(room=ctx.room, rag_service=phuyen_rag_service)
+        if is_phuyen
+        else CayCanhAgent(room=ctx.room, rag_service=rag_service)
+    )
     await session.start(
         room=ctx.room,
         agent=agent,
@@ -308,11 +408,16 @@ async def entrypoint(ctx: JobContext) -> None:
     else:
         await asyncio.sleep(0.3)
 
-    # Lời chào mở đầu ngắn gọn 1 câu để Gemini sinh âm thanh đầu tiên cực nhanh
+    # Lời chào mở đầu ngắn gọn 1 câu theo đúng ngữ cảnh để Gemini sinh âm thanh cực nhanh
+    greeting_text = (
+        "Chào bác, hướng dẫn viên Phú Yên đây ạ! Bác muốn tìm điểm chơi hay quán ngon nào?"
+        if is_phuyen
+        else "Chào bác, chuyên gia cây cảnh đây ạ! Bác cần hỏi về cây nào?"
+    )
     await session.generate_reply(
         instructions=(
-            "Nói đúng 1 câu chào ngắn gọn, ấm áp bằng tiếng Việt (khoảng 10–12 từ): "
-            "\"Chào bác, chuyên gia cây cảnh đây ạ! Bác cần hỏi về cây nào?\""
+            "Nói đúng 1 câu chào ngắn gọn, ấm áp bằng tiếng Việt (khoảng 12–16 từ): "
+            f"\"{greeting_text}\""
         )
     )
 

@@ -30,6 +30,7 @@ from livekit import api as lk_api
 from pydantic import BaseModel, Field
 
 from rag_service import PlantRAGService
+from phuyen_rag import PhuYenRAGService
 
 # Nạp biến môi trường từ file backend/.env (nếu có)
 ENV_PATH = Path(__file__).resolve().parent / ".env"
@@ -79,22 +80,33 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Khởi tạo dịch vụ RAG để dùng cho API kiểm tra và thống kê
+# Khởi tạo dịch vụ RAG đa lĩnh vực (dùng chung 1 máy chủ Railway)
 rag_service = PlantRAGService()
+phuyen_rag = PhuYenRAGService()
+
+
+def _normalize_domain(raw: str | None) -> str:
+    """Chuẩn hóa định danh ngữ cảnh: cay-canh hoặc dulich-phuyen."""
+    val = (raw or "").strip().lower()
+    if val in ("dulich-phuyen", "phuyen", "phu-yen", "dulich"):
+        return "dulich-phuyen"
+    return "cay-canh"
 
 
 class TokenRequest(BaseModel):
     """Dữ liệu yêu cầu cấp LiveKit Token từ Frontend."""
 
     room_name: str | None = Field(default=None, description="Tên phòng LiveKit (tự sinh nếu bỏ trống)")
-    participant_name: str | None = Field(default="Người yêu cây", description="Tên hiển thị của người dùng")
+    participant_name: str | None = Field(default=None, description="Tên hiển thị của người dùng")
     identity: str | None = Field(default=None, description="Định danh duy nhất trong phòng")
+    domain: str | None = Field(default="cay-canh", description="Ngữ cảnh: cay-canh hoặc dulich-phuyen")
 
 
 def _mint_livekit_token(
     room_name: str | None = None,
     participant_name: str | None = None,
     identity: str | None = None,
+    domain: str | None = "cay-canh",
 ) -> dict[str, Any]:
     """Sinh LiveKit JWT AccessToken có TTL ngắn hạn (mặc định 15 phút)."""
     livekit_url = os.getenv("LIVEKIT_URL", "").strip()
@@ -106,14 +118,17 @@ def _mint_livekit_token(
             status_code=503,
             detail=(
                 "Chưa cấu hình LIVEKIT_URL, LIVEKIT_API_KEY hoặc LIVEKIT_API_SECRET trong backend/.env. "
-                "Vui lòng sao chép backend/.env.example thành backend/.env và điền khóa LiveKit hợp lệ. "
-                "(Các câu hỏi FAQ Lớp 0 trên Frontend vẫn dùng bình thường với chi phí 0 đồng.)"
+                "Vui lòng sao chép backend/.env.example thành backend/.env và điền khóa LiveKit hợp lệ."
             ),
         )
 
-    safe_room = (room_name or "").strip() or f"caycanh-{secrets.token_hex(4)}"
+    norm_domain = _normalize_domain(domain)
+    room_prefix = "phuyen" if norm_domain == "dulich-phuyen" else "caycanh"
+    default_name = "Du khách Phú Yên" if norm_domain == "dulich-phuyen" else "Người yêu cây"
+
+    safe_room = (room_name or "").strip() or f"{room_prefix}-{secrets.token_hex(4)}"
     safe_identity = (identity or "").strip() or f"user-{secrets.token_hex(4)}"
-    safe_name = (participant_name or "").strip() or "Người yêu cây"
+    safe_name = (participant_name or "").strip() or default_name
 
     ttl = datetime.timedelta(minutes=TOKEN_TTL_MINUTES)
     expires_at = datetime.datetime.now(datetime.timezone.utc) + ttl
@@ -136,11 +151,18 @@ def _mint_livekit_token(
     )
 
     jwt_token = access_token.to_jwt()
-    logger.info("Đã cấp JWT TTL %d phút cho room=%s identity=%s", TOKEN_TTL_MINUTES, safe_room, safe_identity)
+    logger.info(
+        "Đã cấp JWT TTL %d phút cho domain=%s room=%s identity=%s",
+        TOKEN_TTL_MINUTES,
+        norm_domain,
+        safe_room,
+        safe_identity,
+    )
 
     return {
         "token": jwt_token,
         "url": livekit_url,
+        "domain": norm_domain,
         "room_name": safe_room,
         "identity": safe_identity,
         "participant_name": safe_name,
@@ -158,6 +180,8 @@ async def health_check() -> dict[str, Any]:
         "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "rag_mode": rag_service.mode,
         "knowledge_count": rag_service.knowledge_count,
+        "phuyen_places_count": phuyen_rag.places_count,
+        "supported_domains": ["cay-canh", "dulich-phuyen"],
         "livekit_configured": (
             _is_configured(os.getenv("LIVEKIT_URL"))
             and _is_configured(os.getenv("LIVEKIT_API_KEY"))
@@ -210,20 +234,23 @@ async def create_token_post(payload: TokenRequest | None = None) -> dict[str, An
         room_name=req.room_name,
         participant_name=req.participant_name,
         identity=req.identity,
+        domain=req.domain,
     )
 
 
 @app.get("/api/token")
 async def create_token_get(
     room_name: str | None = Query(default=None),
-    participant_name: str | None = Query(default="Người yêu cây"),
+    participant_name: str | None = Query(default=None),
     identity: str | None = Query(default=None),
+    domain: str | None = Query(default="cay-canh"),
 ) -> dict[str, Any]:
     """Cấp JWT Token kết nối phòng LiveKit qua GET (tiện kiểm thử trên trình duyệt)."""
     return _mint_livekit_token(
         room_name=room_name,
         participant_name=participant_name,
         identity=identity,
+        domain=domain,
     )
 
 
@@ -231,6 +258,12 @@ async def create_token_get(
 async def search_knowledge(q: str = Query(..., min_length=1, description="Câu hỏi về chăm sóc cây cảnh")) -> dict[str, Any]:
     """Endpoint kiểm thử trực tiếp mô-đun tra cứu tri thức RAG."""
     return await rag_service.search(q)
+
+
+@app.get("/api/phuyen/search")
+async def search_phuyen(q: str = Query(..., min_length=1, description="Câu hỏi du lịch Phú Yên")) -> dict[str, Any]:
+    """Endpoint kiểm thử tra cứu 360 địa điểm & cẩm nang Phú Yên."""
+    return await phuyen_rag.search(q)
 
 
 if __name__ == "__main__":
