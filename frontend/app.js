@@ -64,6 +64,7 @@ const el = {
   quickAskForm: document.getElementById("quickAskForm"),
   quickQuestionInput: document.getElementById("quickQuestionInput"),
   voiceQuickBtn: document.getElementById("voiceQuickBtn"),
+  sendAskBtn: document.getElementById("sendAskBtn"),
   faqButtons: document.getElementById("faqButtons"),
   detailCard: document.getElementById("detailCard"),
   detailTitle: document.getElementById("detailTitle"),
@@ -92,6 +93,9 @@ const state = {
   idleRemaining: APP_CONFIG.IDLE_TIMEOUT_SECONDS,
   idleIntervalId: null,
   backendReady: false,
+  openrouterReady: false,
+  isTextChatBusy: false,
+  chatHistory: [],
 };
 
 // ============================================================
@@ -396,8 +400,13 @@ async function checkBackendHealth() {
   try {
     const resp = await fetch(`${APP_CONFIG.BACKEND_URL}/health`, { method: "GET" });
     state.backendReady = resp.ok;
+    if (resp.ok) {
+      const data = await resp.json().catch(() => ({}));
+      state.openrouterReady = Boolean(data && data.openrouter_configured);
+    }
   } catch {
     state.backendReady = false;
+    state.openrouterReady = false;
   }
 }
 
@@ -457,7 +466,10 @@ async function connectLiveSession(initialTextToSend = "") {
   if (state.isConnected) return;
 
   if (typeof window.LivekitClient === "undefined") {
-    setStatus("Chưa tải được cuộc trò chuyện. Vui lòng kiểm tra mạng Internet.");
+    if (initialTextToSend && (await askOpenRouterTextChat(initialTextToSend))) {
+      return;
+    }
+    setStatus("Chưa tải được cuộc trò chuyện giọng nói. Bác nhập câu hỏi bên dưới để hỏi bằng chữ nhé.");
     return;
   }
 
@@ -600,8 +612,15 @@ async function connectLiveSession(initialTextToSend = "") {
     }
   } catch (err) {
     console.warn("Không thể mở cuộc trò chuyện:", err);
-    setStatus("Hiện chưa kết nối được. Bác xem tạm các chủ đề hay hỏi bên dưới nhé.");
     cleanupAfterDisconnect(false);
+    if (initialTextToSend && (await askOpenRouterTextChat(initialTextToSend))) {
+      return;
+    }
+    setStatus(
+      state.openrouterReady
+        ? "Hiện chưa nối máy giọng nói được. Bác nhập câu hỏi vào ô bên dưới để hỏi bằng chữ nhé."
+        : "Hiện chưa kết nối được. Bác xem tạm các chủ đề hay hỏi bên dưới nhé."
+    );
   } finally {
     el.connectBtn.disabled = false;
   }
@@ -698,6 +717,68 @@ function cleanupAfterDisconnect(dueToIdleTimeout) {
 }
 
 // ============================================================
+// CHẾ ĐỘ CHAT CHỮ DỰ PHÒNG (OPENROUTER + RAG CỤC BỘ)
+// ============================================================
+async function askOpenRouterTextChat(rawText) {
+  const text = (rawText || "").trim();
+  if (!text || state.isTextChatBusy) return false;
+
+  state.isTextChatBusy = true;
+  if (el.sendAskBtn) el.sendAskBtn.disabled = true;
+  setStatus("💬 Chuyên gia đang trả lời bằng chữ…");
+
+  try {
+    const resp = await fetch(`${APP_CONFIG.BACKEND_URL}/api/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: text,
+        domain: "cay-canh",
+        history: state.chatHistory.slice(-6),
+      }),
+    });
+    if (!resp.ok) {
+      return false;
+    }
+    const data = await resp.json();
+    const reply = (data.reply || "").trim();
+    if (!reply) return false;
+
+    state.chatHistory.push({ role: "user", content: text });
+    state.chatHistory.push({ role: "assistant", content: reply });
+    if (state.chatHistory.length > 12) {
+      state.chatHistory = state.chatHistory.slice(-12);
+    }
+
+    const baseCard = data.detail_card || {};
+    const sourceParts = [];
+    if (baseCard.source_ref) sourceParts.push(baseCard.source_ref);
+    sourceParts.push("Chế độ Chat chữ dự phòng (AI)");
+
+    const card = {
+      title: baseCard.title || `Tư vấn: ${text}`,
+      summary: "",
+      content: reply,
+      table_data: baseCard.table_data || null,
+      source_ref: sourceParts.join(" • "),
+    };
+
+    renderDetailCard(card);
+    addHistoryEntry(text, card);
+    el.quickQuestionInput.value = "";
+    setStatus("");
+    el.detailCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return true;
+  } catch (err) {
+    console.warn("Chat chữ dự phòng tạm lỗi:", err);
+    return false;
+  } finally {
+    state.isTextChatBusy = false;
+    if (el.sendAskBtn) el.sendAskBtn.disabled = false;
+  }
+}
+
+// ============================================================
 // HỎI NHANH BẰNG CHỮ / GIỌNG NÓI
 // ============================================================
 async function handleQuickQuestion(rawText) {
@@ -738,6 +819,11 @@ async function handleQuickQuestion(rawText) {
     addHistoryEntry(text, offlineHit);
     el.quickQuestionInput.value = "";
     el.detailCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    return;
+  }
+
+  // Ưu tiên trả lời ngay bằng chế độ Chat chữ dự phòng (OpenRouter) nếu sẵn sàng
+  if (state.backendReady && (await askOpenRouterTextChat(text))) {
     return;
   }
 
@@ -826,6 +912,5 @@ el.clearHistoryBtn.addEventListener("click", () => {
 (async function init() {
   playIdleLoop();
   await loadFaqConfig();
-  await prewarmConnection();
-  if (!state.backendReady) await checkBackendHealth();
+  await Promise.all([prewarmConnection(), checkBackendHealth()]);
 })();

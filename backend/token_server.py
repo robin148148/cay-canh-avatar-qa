@@ -26,6 +26,7 @@ from typing import Any
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+import httpx
 from livekit import api as lk_api
 from pydantic import BaseModel, Field
 
@@ -91,6 +92,98 @@ def _normalize_domain(raw: str | None) -> str:
     if val in ("dulich-phuyen", "phuyen", "phu-yen", "dulich"):
         return "dulich-phuyen"
     return "cay-canh"
+
+
+# Danh sách model OpenRouter cho chế độ Chat chữ dự phòng:
+# Ưu tiên :free ($0) trước, rơi xuống model trả phí siêu rẻ để đảm bảo 100% hoạt động.
+DEFAULT_OPENROUTER_MODELS = (
+    "openrouter/free",
+    "google/gemma-4-31b-it:free",
+    "google/gemini-2.5-flash-lite",
+    "openai/gpt-4o-mini",
+)
+
+CAYCANH_CHAT_SYSTEM_PROMPT = (
+    "Bạn là chuyên gia tư vấn chăm sóc cây cảnh người Việt (hoa lá, cây kiểng, cây nội thất, bonsai, hoa lan, mai vàng, sen đá). "
+    "Xưng 'mình' hoặc 'em', gọi người dùng là 'bác' hoặc 'bạn' ấm áp, gần gũi. "
+    "Trả lời tiếng Việt ngắn gọn, rõ ràng, thực tế, dễ làm theo (có thể chia gạch đầu dòng ngắn gọn). "
+    "Ưu tiên sử dụng dữ liệu chuyên ngành được cung cấp bên dưới nếu có."
+)
+
+PHUYEN_CHAT_SYSTEM_PROMPT = (
+    "Bạn là hướng dẫn viên du lịch bản địa Phú Yên thân thiện, am hiểu địa điểm tham quan, quán hải sản, đặc sản xứ Nẫu, "
+    "quán cà phê đẹp, khách sạn và lịch trình di chuyển. "
+    "Xưng 'em', gọi người dùng là 'bác' hoặc 'anh chị' ấm áp, tôn trọng. "
+    "Trả lời tiếng Việt ngắn gọn, thực tế, ưu tiên sử dụng danh sách địa điểm được cung cấp bên dưới nếu có."
+)
+
+
+class ChatHistoryMessage(BaseModel):
+    role: str = Field(..., description="user hoặc assistant")
+    content: str = Field(..., min_length=1, max_length=2000)
+
+
+class TextChatRequest(BaseModel):
+    """Yêu cầu hỏi–đáp bằng chữ (chế độ dự phòng qua OpenRouter)."""
+
+    message: str = Field(..., min_length=1, max_length=1500, description="Câu hỏi của người dùng")
+    domain: str | None = Field(default="cay-canh", description="Ngữ cảnh: cay-canh hoặc dulich-phuyen")
+    history: list[ChatHistoryMessage] = Field(default_factory=list, description="Lịch sử hội thoại gần nhất (tối đa 6 lượt)")
+
+
+async def _call_openrouter_chat(
+    messages: list[dict[str, str]],
+    api_key: str,
+) -> tuple[str, str]:
+    """Gọi OpenRouter theo chuỗi model dự phòng (:free -> trả phí siêu rẻ)."""
+    raw_models = os.getenv("OPENROUTER_CHAT_MODELS", "").strip()
+    models = (
+        [m.strip() for m in raw_models.split(",") if m.strip()]
+        if raw_models
+        else list(DEFAULT_OPENROUTER_MODELS)
+    )
+    url = "https://openrouter.ai/api/v1/chat/completions"
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "HTTP-Referer": "https://github.com/robin148148/cay-canh-avatar-qa",
+        "X-Title": "Chuyen Gia Cay Canh - Chat Du Phong",
+    }
+
+    last_err = "Không thể kết nối OpenRouter."
+    async with httpx.AsyncClient(timeout=45.0) as client:
+        for model_id in models:
+            try:
+                resp = await client.post(
+                    url,
+                    headers=headers,
+                    json={
+                        "model": model_id,
+                        "messages": messages,
+                        "temperature": 0.4,
+                        "max_tokens": 700,
+                    },
+                )
+                if resp.status_code != 200:
+                    last_err = f"{model_id} trả HTTP {resp.status_code}: {resp.text[:200]}"
+                    logger.warning("OpenRouter fallback lỗi: %s", last_err)
+                    continue
+                body = resp.json()
+                choices = body.get("choices") or []
+                reply = ""
+                if choices and isinstance(choices[0], dict):
+                    reply = str((choices[0].get("message") or {}).get("content") or "").strip()
+                if not reply:
+                    last_err = f"{model_id} trả nội dung rỗng"
+                    continue
+                served = str(body.get("model") or model_id)
+                return reply, served
+            except Exception as exc:
+                last_err = f"{model_id}: {exc}"
+                logger.warning("OpenRouter exception: %s", last_err)
+                continue
+
+    raise RuntimeError(last_err)
 
 
 class TokenRequest(BaseModel):
@@ -188,6 +281,7 @@ async def health_check() -> dict[str, Any]:
             and _is_configured(os.getenv("LIVEKIT_API_SECRET"))
         ),
         "gemini_configured": _is_configured(os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")),
+        "openrouter_configured": _is_configured(os.getenv("OPENROUTER_API_KEY")),
         "simli_configured": (
             _is_configured(os.getenv("SIMLI_API_KEY"))
             and _is_configured(os.getenv("SIMLI_FACE_ID"))
@@ -214,6 +308,7 @@ async def get_config() -> dict[str, Any]:
                 and _is_configured(os.getenv("LIVEKIT_API_SECRET"))
             ),
             "gemini_ready": _is_configured(os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")),
+            "openrouter_ready": _is_configured(os.getenv("OPENROUTER_API_KEY")),
             "simli_ready": (
                 _is_configured(os.getenv("SIMLI_API_KEY"))
                 and _is_configured(os.getenv("SIMLI_FACE_ID"))
@@ -264,6 +359,108 @@ async def search_knowledge(q: str = Query(..., min_length=1, description="Câu h
 async def search_phuyen(q: str = Query(..., min_length=1, description="Câu hỏi du lịch Phú Yên")) -> dict[str, Any]:
     """Endpoint kiểm thử tra cứu 360 địa điểm & cẩm nang Phú Yên."""
     return await phuyen_rag.search(q)
+
+
+@app.post("/api/chat")
+async def text_chat_fallback(req: TextChatRequest) -> dict[str, Any]:
+    """
+    Chế độ Chat chữ dự phòng qua OpenRouter + RAG cục bộ.
+    Hoạt động độc lập khi người dùng không bật micro hoặc khi Gemini Live / LiveKit / Simli gián đoạn.
+    """
+    question = req.message.strip()
+    if not question:
+        raise HTTPException(status_code=400, detail="Vui lòng nhập câu hỏi.")
+
+    norm_domain = _normalize_domain(req.domain)
+    rag_context = ""
+    detail_card: dict[str, Any] | None = None
+    rag_found = False
+
+    try:
+        if norm_domain == "dulich-phuyen":
+            rag_res = await phuyen_rag.search(question)
+            rag_found = bool(rag_res.get("found"))
+            if rag_found:
+                rag_context = str(rag_res.get("voice_summary") or "")
+                places = rag_res.get("places") or []
+                if places:
+                    lines = [
+                        f"- {p.get('name', '')} ({p.get('district', '')}): {p.get('summary', '')}"
+                        for p in places[:5]
+                    ]
+                    rag_context = (rag_context + "\n" + "\n".join(lines)).strip()
+                    detail_card = {
+                        "title": f"Gợi ý Phú Yên: {question}",
+                        "summary": str(rag_res.get("voice_summary") or ""),
+                        "content": "\n".join(lines),
+                        "source_ref": "Cẩm nang Phú Yên Atlas",
+                    }
+        else:
+            rag_res = await rag_service.search(question)
+            rag_found = bool(rag_res.get("found"))
+            top = rag_res.get("top_match")
+            if rag_found and isinstance(top, dict):
+                detail_card = top
+                rag_context = (
+                    f"Tiêu đề: {top.get('title', '')}\n"
+                    f"Tóm tắt: {top.get('summary', '')}\n"
+                    f"Chi tiết: {top.get('content', '')}\n"
+                    f"Nguồn: {top.get('source_ref', '')}"
+                ).strip()
+    except Exception as exc:
+        logger.warning("RAG search failed during /api/chat: %s", exc)
+
+    openrouter_key = os.getenv("OPENROUTER_API_KEY", "").strip()
+    if not _is_configured(openrouter_key):
+        if detail_card:
+            return {
+                "reply": str(detail_card.get("summary") or detail_card.get("content") or ""),
+                "model": "local-rag",
+                "domain": norm_domain,
+                "rag_found": True,
+                "detail_card": detail_card,
+            }
+        raise HTTPException(
+            status_code=503,
+            detail="Chế độ Chat chữ dự phòng chưa được cấu hình OPENROUTER_API_KEY trên máy chủ.",
+        )
+
+    system_prompt = (
+        PHUYEN_CHAT_SYSTEM_PROMPT if norm_domain == "dulich-phuyen" else CAYCANH_CHAT_SYSTEM_PROMPT
+    )
+    if rag_context:
+        system_prompt += f"\n\n--- DỮ LIỆU TRA CỨU CHUYÊN NGÀNH ---\n{rag_context}"
+
+    messages: list[dict[str, str]] = [{"role": "system", "content": system_prompt}]
+    for item in req.history[-6:]:
+        role = "assistant" if item.role == "assistant" else "user"
+        messages.append({"role": role, "content": item.content.strip()})
+    messages.append({"role": "user", "content": question})
+
+    try:
+        reply, served_model = await _call_openrouter_chat(messages, openrouter_key)
+        logger.info("OpenRouter /api/chat OK (domain=%s, model=%s)", norm_domain, served_model)
+        return {
+            "reply": reply,
+            "model": served_model,
+            "domain": norm_domain,
+            "rag_found": rag_found,
+            "detail_card": detail_card,
+        }
+    except Exception as exc:
+        logger.error("OpenRouter /api/chat failed: %s", exc)
+        if detail_card:
+            return {
+                "reply": str(detail_card.get("summary") or detail_card.get("content") or ""),
+                "model": "local-rag-fallback",
+                "domain": norm_domain,
+                "rag_found": True,
+                "detail_card": detail_card,
+            }
+        raise HTTPException(
+            status_code=502,
+            detail="Hệ thống Chat chữ dự phòng đang tạm bận. Bác vui lòng thử lại sau ít giây nhé.",
+        )
 
 
 if __name__ == "__main__":
