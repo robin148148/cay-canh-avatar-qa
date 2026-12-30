@@ -785,32 +785,24 @@ async function handleQuickQuestion(rawText) {
   const text = (rawText || "").trim();
   if (!text) return;
 
+  // 1. Nếu đang trò chuyện trực tiếp -> gửi thẳng sang LiveKit Agent
   if (state.isConnected) {
     await sendUserTextToAgent(text);
     return;
   }
 
+  // 2. Khi người dùng tự nhập câu hỏi: gọi thẳng AI trực tuyến (/api/chat qua OpenRouter)
+  //    để trả lời đúng câu hỏi thực tế, không bị ép về bài FAQ/RAG đặt sẵn
+  if (state.backendReady && (await askOpenRouterTextChat(text))) {
+    return;
+  }
+
+  // 3. Nếu mất mạng / server chưa sẵn sàng -> mới dùng dữ liệu đặt sẵn (FAQ / offline)
   const matchedFaq = findMatchingFaq(text);
   if (matchedFaq) {
     showQuickTopic(matchedFaq);
     el.quickQuestionInput.value = "";
     return;
-  }
-
-  if (state.backendReady) {
-    try {
-      const resp = await fetch(`${APP_CONFIG.BACKEND_URL}/api/rag/search?q=${encodeURIComponent(text)}`);
-      if (resp.ok) {
-        const rag = await resp.json();
-        if (rag.found && rag.top_match) {
-          renderDetailCard(rag.top_match);
-          addHistoryEntry(text, rag.top_match);
-          el.quickQuestionInput.value = "";
-          el.detailCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
-          return;
-        }
-      }
-    } catch {}
   }
 
   const offlineHit = searchEmbeddedKnowledge(text);
@@ -819,11 +811,6 @@ async function handleQuickQuestion(rawText) {
     addHistoryEntry(text, offlineHit);
     el.quickQuestionInput.value = "";
     el.detailCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    return;
-  }
-
-  // Ưu tiên trả lời ngay bằng chế độ Chat chữ dự phòng (OpenRouter) nếu sẵn sàng
-  if (state.backendReady && (await askOpenRouterTextChat(text))) {
     return;
   }
 

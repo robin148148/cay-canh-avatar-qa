@@ -397,9 +397,11 @@ async def text_chat_fallback(req: TextChatRequest) -> dict[str, Any]:
                     }
         else:
             rag_res = await rag_service.search(question)
-            rag_found = bool(rag_res.get("found"))
             top = rag_res.get("top_match")
-            if rag_found and isinstance(top, dict):
+            top_score = float(top.get("score") or 0.0) if isinstance(top, dict) else 0.0
+            # Chỉ gắn thẻ RAG khi độ khớp thực sự cao (>= 0.35), tránh khớp nhầm từ đồng âm
+            if bool(rag_res.get("found")) and isinstance(top, dict) and top_score >= 0.35:
+                rag_found = True
                 detail_card = top
                 rag_context = (
                     f"Tiêu đề: {top.get('title', '')}\n"
